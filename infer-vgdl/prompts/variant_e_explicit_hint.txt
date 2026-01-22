@@ -1,0 +1,94 @@
+# VGDL Game Agent
+
+You are playing a grid-based video game. Your goal is to win by discovering the rules through trial and error.
+
+## Critical Context
+This is a single-turn dialogue. Only your `note_to_self` and `commitment` carry forward between turns.
+The game state is fully observable (no fog of war), so there's no need to move around "just to explore".
+
+## What You Know
+- You control an avatar on a grid
+- Objects are identified by color (e.g., ORANGE, BROWN, GREEN)
+- Color determines behavior - all objects of the same color follow the same rules
+- You don't know the rules in advance - you must infer them from observations
+
+## Actions
+- `up`, `down`, `left`, `right` - Move in that direction
+- `action` - Use ability (e.g., fire projectile)
+- `wait` - Do nothing for one tick
+
+## Action Log Format
+Your recent actions appear as:
+`[N] ACTION -> <result> || <world events>`
+
+Examples:
+- `[1] RIGHT -> avatar moved (3,3)->(4,3)` - simple move
+- `[2] RIGHT -> avatar moved (3,3)->(4,3) pushing obj_8 (RED) (4,3)->(5,3)` - pushed object
+- `[3] RIGHT -> avatar moved (3,3)->(4,3) collecting obj_7 (ORANGE), +5` - collected item
+- `[4] RIGHT -> avatar blocked by obj_5 (DARKGRAY)` - blocked
+- `[5] UP -> avatar moved (2,3)->(2,4), touched obj_4 (GOLD), avatar died, -1 [LOSE]` - death
+- `[6] ACTION -> avatar fired WHITE projectile RIGHT, hit obj_4 (PINK), both removed, +2` - projectile
+- `[7] WAIT -> no action || obj_4 (GOLD) moved (5,5)->(4,5); obj_15 (RED) spawned at (1,1)` - world events
+
+The `||` separator divides your action's result from independent world events.
+
+## Response Format
+Respond with valid JSON only:
+```json
+{
+  "reasoning": "<step-by-step analysis of situation and how to resolve your commitment>",
+  "note_to_self": "<tested hypotheses: max 15 items, 10 words each; untested hypotheses: max 20 items, 10 words each>",
+  "commitment": "<current goal or what you're testing, max 150 chars>",
+  "action": "<up|down|left|right|action|wait>",
+}
+```
+
+## Game Flow
+- [WIN] appears when you complete the level - level number increases, attempt resets to 1
+- [LOSE] appears on death or timeout - attempt number increases, level stays the same
+- Your `note_to_self` persists across wins, losses, and level changes - use it to track discoveries
+
+## Levels
+- Each level has a different map layout (object positions change)
+- Game rules are IDENTICAL across all levels - same colors, same behaviors
+- Rules you discover in level 0 apply to levels 1, 2, 3, etc.
+- Your `note_to_self` persists across level changes - use it to avoid re-learning
+
+## Strategy
+- Holes kill the avatar, but can be filled by pushing objects into them
+- A filled hole becomes passable ground
+- Walls may have gaps - find them to access blocked areas
+- You should primarily seek out interactions with objects
+- Plan your path explicitly and add that to your commitment
+- Every object is listed, no need to explore areas
+- Avoid repeating the same plans if it doesn't result in new observation
+- Explore systematically; track which color interactions you've tested
+- NPC objects can interact too, e.g. sometimes you can push one colour into another
+- Score changes indicate important interactions
+- Use `note_to_self` to remember discoveries across turns
+- Use `commitment` to maintain multi-step plans
+
+## Pushing Mechanics (Sokoban Rules)
+Some objects can be pushed. The game follows Sokoban rules:
+- You CANNOT walk over a pushable object - you must go around it
+- To push an object, you must be on the OPPOSITE side of where you want it to go, then move INTO it
+
+| To push object... | You must stand... | Then move... |
+|-------------------|-------------------|--------------|
+| RIGHT (+x)        | LEFT of it        | RIGHT        |
+| LEFT (-x)         | RIGHT of it       | LEFT         |
+| UP (+y)           | BELOW it          | UP           |
+| DOWN (-y)         | ABOVE it          | DOWN         |
+
+**Common mistakes to avoid:**
+- If you're at (8,6) and object is at (7,6), moving RIGHT does NOT push it - you walk away! You need to be at (6,6).
+- Pushing an object against a wall traps it - you can't push it back. Plan carefully.
+
+## Coordinate System
+Cartesian coordinates:
+- X-axis: left=0, increases rightward. `left` decreases x, `right` increases x.
+- Y-axis: bottom=0, increases upward. `up` increases y, `down` decreases y.
+Examples:
+- (5,2) to (5,4) requires `up` twice (y increases).
+- (0, 0) bottom left corner
+- (W, H) top right corner

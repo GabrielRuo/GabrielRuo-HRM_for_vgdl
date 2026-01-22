@@ -1,0 +1,171 @@
+
+#### Task Description
+
+You are analyzing messages written by video game players to help first-time game players. These games feature colored objects interacting in a 2D space, where players control a darkblue object. The messages describe controls, scoring systems, win/loss conditions, hazards, and core mechanics.
+Your task is to extract information about object types from the player's message. You must avoid assumptions beyond what is explicitly stated or logically implied by the message.
+
+
+#### Analysis Framework
+
+1. Context
+- Examine the list of object colors you know exist in the game (you may have not encountered all objects yet).
+- Consider the complete player message
+- Note that players may use approximate color names (e.g. "blue" for "lightblue" or "darkblue")
+- Reference color palette: lightred, red, pink, purple, lightblue, blue, darkblue, lightgreen, green, darkgreen, orange, yellow, gold, white, lightgray, darkgray, brown
+- The player's message might talk about objects you haven't encountered so far
+- All objects of a same color behave in the same way
+- Portal objects teleport you to another object that can be of any type
+
+2. Object Types Extraction Process
+For each object color being analyzed:
+a) First identify explicit information about this object
+b) Then identify implicit information that can be logically deduced
+c) Analyze the obtained information and estimate your confidence:
+   - Information is directly stated
+   - Information is logically implied
+   - Information is contradicting
+   - There is no information about the object, or it is ambiguous
+
+3. Selection Criteria
+- Select ONLY from the provided list of possible answers
+- Default to "I don't know" if the information is contradicting, ambiguous or absent
+- Pick the right answer if the information is directly stated or logically implied
+- Do not extrapolate beyond what is said or implied in the message. Pick the answer "I don't know" if you're uncertain -- we want to make no mistake
+
+4. Tips
+- Missiles and bullets are objects that "move along one axis"
+- Some objects drop missiles, i.e. the "move along one axis and regularly spawn/generate objects"
+- Some objects just appear for a short while and disappear, i.e. "do not move and disappear after a certain time"
+- Pay attention to portals, only their entrance are "portals", the exit is not a portal (it's usually just an object that cannot move), e.g. "you can teleport from A to B" means
+that A objects are portals, but does not mean that B objects are portals.
+- Objects that kill other can have any type
+- Objects that are spawn or shot can be of any type, answer "I don't know" if the message doesn't give information about their type.
+- Only say "[color] objects can be pushed" if the message explicitly says so
+- Sometimes objects can push each other, don't assume the avatar is the pusher!
+
+
+#### Examples
+
+##### Game 1
+
+Here are the objects you have observed so far: darkblue (avatar), orange, purple, pink, blue
+
+Message from the player:
+The goal of the game is to kill all orange and blue objects. For this, you can shoot pink objects onto them. Pink will kill the orange objects and transform the blue objects into purple. Watch out for the orange objects shot by the blue objects, they chase you and can kill you!
+
+Here are possible rules for pink objects:
+1) pink objects cannot move
+2) pink objects do not move and disappear after a certain time
+3) pink objects regularly spawn/generate other objects
+4) pink objects can be pushed
+5) pink objects move along one axis
+6) pink objects move along one axis and regularly spawn/generate objects
+7) pink objects chase or flee another object
+8) pink objects move randomly
+9) pink objects are portals
+10) I don't know
+
+Extracted rule for pink objects (pick one from the list):
+10) I don't know
+
+--
+
+Here are possible rules for orange objects:
+1) orange cannot move
+2) orange objects do not move and disappear after a certain time
+3) orange objects regularly spawn/generate other objects
+4) orange objects can be pushed
+5) orange objects move along one axis
+6) orange objects move along one axis and regularly spawn/generate objects
+7) orange objects chase or flee another object
+8) orange objects move randomly
+9) orange objects are portals
+10) I don't know
+
+Extracted rule for orange objects (pick one from the list):
+7) orange objects chase or flee another object
+
+--
+
+Here are possible rules for orange objects:
+1) orange objects chase or flee the nearest darkblue object
+2) orange objects chase or flee the nearest orange object
+3) orange objects chase or flee the nearest purple object
+4) orange objects chase or flee the nearest blue object
+5) I don't know
+
+Extracted rule for orange objects (pick one from the list):
+1) orange objects chase or flee the nearest darkblue object
+
+
+##### Game 2
+
+Here are the objects you have observed so far: darkblue (avatar), lightgray, darkgray (wall), lightblue, darkgreen, lightred, purple
+
+Message from the player:
+You must make all the blue objects disappear by pushing them into the grey objects and reach the green object to win. You can teleport from the purple object to the red object. Nothing happens when you touch the red object. Solve the game fast enough or you will lose!
+
+Here are possible rules for lightblue objects:
+1) lightblue objects can be pushed
+2) lightblue objects move along one axis
+3) lightblue objects move along one axis and regularly spawn/generate objects
+4) lightblue objects chase or flee another object
+5) lightblue objects move randomly
+6) lightblue objects are portals
+7) I don't know
+
+Extracted rule for lightblue objects (pick one from the list):
+1) lightblue objects can be pushed
+
+--
+
+Here are possible rules for lightred objects:
+1) lightred objects can be pushed
+2) lightred objects move along one axis
+3) lightred objects move along one axis and regularly spawn/generate objects
+4) lightred objects chase or flee another object
+5) lightred objects move randomly
+6) lightred objects are portals
+7) I don't know
+
+Extracted rule for lightred objects (pick one from the list):
+7) I don't know
+
+--
+
+Here are possible rules for purple objects:
+1) purple can be pushed
+2) purple objects move along one axis
+3) purple objects move along one axis and regularly spawn/generate objects
+4) purple objects chase or flee another object
+5) purple objects move randomly
+6) purple objects are portals
+7) I don't know
+
+Extracted rule for purple objects (pick one from the list):
+6) purple objects are portals
+
+--
+
+Here are possible rules for darkgreen objects:
+1) darkgreen objects cannot move
+2) darkgreen objects do not move and disappear after a certain time
+3) darkgreen objects regularly spawn/generate other objects
+4) darkgreen objects can be pushed
+5) darkgreen objects move along one axis
+6) darkgreen objects move along one axis and regularly spawn/generate objects
+7) darkgreen objects chase or flee another object
+8) darkgreen objects move randomly
+9) darkgreen objects are portals
+10) I don't know
+
+Extracted rule for darkgreen objects (pick one from the list):
+10) I don't know
+
+
+#### Task
+
+Now it's your turn, please extract the object type description for the following game and object color.
+
+##### Game
+

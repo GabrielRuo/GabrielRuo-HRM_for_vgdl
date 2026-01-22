@@ -1,0 +1,334 @@
+\documentclass{article}
+
+
+\input{preamble}
+
+\title{Language and Experience: A Computational Model of Social Learning in Complex Tasks}
+
+\author{
+    \textbf{Cédric Colas} \\
+    MIT
+    \And 
+    \textbf{Tracey Mills} \\
+    MIT
+    \And
+    \textbf{Ben Prystawski} \\
+    Stanford University
+    \And
+    \textbf{Michael Henry Tessler}\\
+    Google DeepMind
+    \AND 
+    \textbf{Noah Goodman}\\
+    Stanford University
+    \And
+    \textbf{Jacob Andreas}\\
+    MIT
+    \And
+    \textbf{Joshua Tenenbaum}\\
+    MIT
+}
+
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The ability to combine linguistic guidance from others with direct experience is central to human development, enabling safe and rapid learning in new environments. How do people integrate these two sources of knowledge, and how might AI systems? We present a computational framework that models social learning as joint probabilistic inference over structured, executable world models given sensorimotor and linguistic data. We make this possible by turning a pretrained language model into a probabilistic model of how humans share advice conditioned on their beliefs, allowing our agents both to generate advice for others and to interpret linguistic input as evidence during Bayesian inference. 
+Using behavioral experiments and simulations across 10 video games, we show how linguistic guidance can shape exploration and accelerate learning by reducing risky interactions and speeding up key discoveries in both humans and models. We further explore how knowledge can accumulate across generations through iterated learning experiments and demonstrate successful knowledge transfer between humans and models\,---\,revealing how structured, language-compatible representations might enable human-machine collaborative learning. 
+
+\end{abstract}
+
+% % % % % % % % % % % % % % % % % % 
+% Introduction
+% % % % % % % % % % % % % % % % % % 
+
+
+
+\section{Introduction}
+% opening example and scientific questions
+Imagine learning to forage mushrooms in autumn woods. Each outing provides direct experience of promising slopes and soil conditions. But an experienced forager's advice can transform your exploration in two crucial ways: ``\emph{Never touch the red ones with white spots; they're deadly}'' helps you avoid fatal mistakes, while ``\emph{Look for chanterelles near oak trees after warm rains}'' turns random wandering into focused search. This ability to integrate linguistic guidance with direct experience is fundamental to human intelligence, enabling not only safer and more efficient learning, but also the accumulation of knowledge across generations \citep{tomasello2009cultural, boyd2011cultural}. Yet, we still lack a general computational account of how humans combine these two modes of knowledge acquisition to inform exploration and decision-making in complex tasks.
+
+% ai and cogsci models of individual learning
+Current computational models capture only fragments of this dual learning capability. Reinforcement learning (RL) agents, for example, can master complex tasks but require extensive trial-and-error\,---\,millions of interaction steps\,---\,before achieving proficiency \citep{sutton2018reinforcement, mnih2015human}. Theory-based RL mitigates this limitation by combining planning with Bayesian inference over structured world models, achieving human-like sample efficiency, yet remains incapable of social learning \citep{tsividis2021human, griffiths2010probabilistic, lake2017building}. Attempts to bridge this gap with language-conditioned RL integrate linguistic input into the learning process but rely on massive amounts of paired experience and language, making real-world application impractical \citep{zhong2020rtfm, luketina2019survey}. While large language models (LLMs) excel at processing linguistic guidance flexibly \citep{brown2020language}, they struggle with interactive planning and embodied learning \citep{valmeekam2023can, paglieri2024balrog}. Bayesian models of social cognition provide a promising step towards integrating observed behaviors and language to infer goals \citep{shafto2014rational, jara2016naive}, yet they typically operate in simple, non-interactive tasks with predefined hypothesis spaces \citep{ying2023inferring, zhi2024pragmatic}. 
+
+\begin{figure*}[!b]
+    \centering
+    \vspace{-0.5cm}
+    \includegraphics[width=\linewidth]{figures/main_fig.pdf}
+    \vspace{-0.4cm}
+    \caption{\textbf{Overview of the model and experiments} a) \textit{Experimental design}: players (participants or models) are given N=10 lives to learn to play a new video game, either from experience only (Player 1) or from experience and advice written by a previous player (Player 2). b) \textit{Example learning trajectory}: The model maintains beliefs about possible game rules and objectives (programs at bottom), and constantly refines them based on an initial linguistic guidance and new incoming experience.
+    }
+    \label{fig:main}
+    \vspace{-0.2cm}
+\end{figure*}
+
+% our approach
+We address this challenge with a Bayesian framework that treats linguistic guidance and direct experience as complementary evidence sources agents can leverage to infer executable, program-like world models. To make this possible, we introduce three key contributions: 
+\begin{itemize}[left=0.5em, itemsep=1pt, topsep=2pt]
+    \item \textbf{LMs as speaker models:} We leverage LMs to approximate the probability that a human with specific world beliefs would produce particular linguistic advice, enabling agents to interpret and generate human-interpretable guidance.
+    \item \textbf{Inference from linguistic evidence:} This speaker model is used to evaluate the plausibility of received advice under different candidate world models, allowing linguistic input to shape Bayesian inference alongside experiential learning.
+    \item \textbf{LM-accelerated inference:} We use LMs to transform advice into targeted proposal distributions, guiding Bayesian updates towards the most promising regions of the hypothesis space.
+\end{itemize}
+These mechanisms allow agents to learn efficiently from naturalistic linguistic input, update their beliefs in real-time, and share discoveries with others\,---\,forming the basis for more structured and communicative learning systems.
+
+% experiments
+We validate our framework through behavioral experiments and computational simulations, demonstrating four key findings. First, our model captures the social learning effect, achieving human-level learning efficiency when relying solely on experience and improving by 40\% with linguistic guidance, mirroring the way advice accelerates human exploration.
+Second, our analysis of message content reveals that detailed descriptions, especially ones containing information about win conditions, are especially effective, and that successful messages strongly shape learners' exploration patterns, helping them avoid costly mistakes and discover key mechanics faster.
+Third, we demonstrate generational learning through iterated experiments where agents with limited individual experience pass on advice across generations. This slow accumulation of knowledge drives performance improvements across generations\,---\,mirroring cultural transmission in human communities \citep{boyd2011cultural, henrich2016secret}.
+Finally, we show that our framework enables knowledge transfer across humans and models, suggesting how structured, language-compatible representations can support collaborative learning between humans and AI. These results demonstrate that computational cognitive science models can be scaled to handle naturalistic language and complex multi-step reasoning tasks while maintaining human-like sample efficiency, advancing our understanding of social learning and cultural transmission mechanisms. Beyond these cognitive insights, our findings lay the groundwork for more scalable, language-guided agents capable of transferring insights across embodiments and generations—paving the way for richer human-AI collaboration in open-ended environments \citep{brinkmann2023machine, collins2024building}.
+We present a more detailed discussion of related work in Appendix Section~\ref{sec:related_work}.
+
+
+
+% % % % % % % % % % % % % % % % % % 
+% Problem definition
+% % % % % % % % % % % % % % % % % % 
+
+\section{Video Games as Learning Environments}
+\label{sec:pb_def}
+
+\begin{wrapfigure}[13]{r}{0.5\textwidth}
+    \centering
+    \vspace{-0.6cm}
+    \includegraphics[width=\linewidth]{figures/game_example.pdf}
+    \caption{\textbf{Game example (beesAndBirds).}\\Players must discover rules and objectives on their own, sometimes helped with advice from others, to solve 4 game levels (right: levels 1 and 2/4).}
+    \label{fig:game_example}
+    \vspace{-0.3cm}
+\end{wrapfigure}
+Video games provide an ideal experimental paradigm for studying social and individual learning \citep{allen2024using}: they offer rich causal environments for systematic exploration, create natural pressure to learn efficiently through costs like lost lives, and enable the study of how complex mechanics can be communicated through language. Drawing inspiration from grid-based games used to model causal learning \citep{tsividis2021human, tomov2023neural}, and human cultural knowledge transmission \citep{tessler2021learning}, we developed a suite of 10 games using the Video Game Description Language (VGDL) \citep{schaul2013video}. 
+
+VGDL lets us define games by specifying object types, collision effects, rewards, and win/loss conditions (\eg yellow objects are deadly, victory requires eliminating green objects; see Figure~\ref{fig:game_example} and DSL description in Appendix Section~\ref{sec:vgdl_primitives}). This formal representation enables precise experimental control and provides a structured language for our model to represent and update hypotheses about game dynamics. Players, however, encounter the games as grids of colored squares, having to discover game dynamics and objectives through exploration. Our games were designed to test diverse learning capabilities: some require spatial reasoning to navigate hazards (\textit{pushBoulders}) or use teleportation mechanics (\textit{portals}); others demand quick tactical decisions like shooting threats (\textit{aliens}) or defending resources (\textit{plaqueAttack}). Most challenging are games requiring systematic experimentation to discover novel objects through object combinations (\textit{relational}). Play them \href{http://52.90.254.164/game1/demo}{\textbf{here}}.
+
+
+% % % % % % % % % % % % % % % % % % 
+% Model
+% % % % % % % % % % % % % % % % % % 
+\section{Computational Model of Learning from Experience and Language}
+\label{sec:model}
+
+% formalism
+We frame game learning as a problem of sequential decision-making under uncertainty \citep{kaelbling1998planning}. At each time step $t$, agents select actions $a_t$ to maximize expected cumulative rewards:  
+\begin{equation*}
+a_t = \arg\max_a~\mathbb{E}_{s_{i+1} \sim P(s_{i+1}\,|\,s_i, a)} \left[\sum_{i=t}^\infty \gamma^{i-t} r_i\right],
+\end{equation*}
+where $s_i$ and $r_i$ are the agent's state and reward at time $i$, and $\gamma$ is a discount factor. The main challenge lies in the agent's uncertainty about the transition function $P(s_{i+1}\,|\,s_i, a)$, which is governed by unknown game dynamics. 
+
+Our approach extends the \textit{theory-based RL} framework by proposing to infer causal world models \textit{jointly from experience and linguistic guidance} to support goal-directed planning and strategic exploration \citep{tsividis2021human}. The model alternates between three phases: 1) it constructs and infers a posterior over probabilistic world models given both experience and linguistic guidance, 2) it plans action sequences by identifying and pursuing high-value interactions that balance exploration and exploitation, and (3) it executes these actions in the game. The following sections detail each component of this learning loop.
+
+% % % % % % % % % % % % % % % 
+% structured hypotheses and inference
+\subsection{Inference of Structured, Causal World Models}
+\label{sec:model_inference}
+
+Our agent models its environment with a distribution over structured world models, each represented as a probabilistic program specifying game rules and objectives. These beliefs are continually updated as the agent gathers new evidence from gameplay \textit{experience} $E$ and \textit{linguistic guidance} $L$. We formalize these beliefs update as a Bayesian inference over possible world theories $T$:
+\begin{equation*}
+    P(T\,|\,E,\,L) \propto P(E\,|\,T) \times P(L\,|\,T) \times P(T),
+\end{equation*}
+where $P(T)$ encodes prior beliefs over plausible world models, while $P(E\,|\,T)$ and $P(L\,|\,T)$ measure the consistency of theory $T$ with experiential and linguistic evidence, respectively. As illustrated in Figure~\ref{fig:main}{\color{myblue}b}, the agent continuously refines its beliefs, incrementally integrating new data from experience and reinterpreting language to narrow down its hypothesis space. In the following subsections, we detail: 1) the search space of possible world models, 2) the likelihood functions that quantify the fit of experience and linguistic guidance, and 3) the inference algorithm that efficiently approximates the posterior distribution over possible worlds.
+
+
+% search space
+\textbf{A space of possible worlds.} Each candidate theory $T$ is represented as a VGDL program that specifies object types for each object color (\eg missile, shooting avatar), interaction effects between objects (\eg collision with yellow kills avatar), reward functions (\eg +1 when avatar kills green), and win/loss conditions (\eg kill all green), see example in Figure~\ref{fig:game_example} and complete list of VGDL primitives in Appendix Section~\ref{sec:vgdl_primitives}. 
+We define a simplicity-biased prior $P(T)$ over the search space, favoring theories with fewer rules: 1) object types are uniformly distributed, 2) any object pair has a $p=0.25$ chance of interacting, with interaction types sampled uniformly, and 3) each object's death has a $p=0.1$ chance of contributing to win or loss conditions. Sampling a theory from this prior involves generating object types, object pair interactions, and win/loss conditions accordingly. These theories are executable: they can be compiled into playable games that lets the agent simulate trajectories internally. Play them yourself on our \href{http://52.90.254.164/game1/demo}{demo website}.
+
+% experience likelihood
+\textbf{Likelihood from experience.} 
+To estimate the likelihood $P(E\,|\,T)$, we first decompose the agent's experience $E$\,---\,a sequence of symbolic state transitions\,---\,into a sequence of discrete events $e_i$ (object movements, appearance or disappearance, rewards, and win/loss events). We assume that these local events are conditionally independent given the theory $T$, which lets us factorize the likelihood as $P(E\,|\,T) = \prod_{i=1}^n P(e_i\,|\,T)$. Because candidate world models are executable, we can estimate $P(e_i\,|\,T)$ through simulations. Specifically, we replay the agent's actions under $T$ by initializing the game engine to the agent's previous state and executing its chosen action. We then track the occurrence of each observed event $e_i$ across $20$ independent simulations, using their frequencies as empirical estimates of $P(e_i\,|\,T)$.
+
+% language likelihood
+\textbf{Likelihood from language.} 
+Linguistic advice received from other agents serves as evidence for evaluating candidate theories $T$, modeled through \textit{Bayesian Theory-of-Mind} \citep{baker2011bayesian,ying2023inferring}. We formalize $P(L\,|\,T)$ as the probability that a speaker, believing $T$ to be true, would produce the observed message $L$. To approximate this, we use a large language model (\texttt{LLaMA-3.1-70B}) as a probabilistic speaker model. Given a description of $T$, the LLM is prompted to generate advice for a future player, see prompt in Appendix~\ref{sec:prompts}. The likelihood $P(L\,|\,T)$ is then estimated as the LLM's probability of producing the exact message $L$: $P(L\,|\,T) \approx P_{\text{LM}}(L\,|\,\text{prompt}(T))$. This approximation lets us measure how well $T$ explains the speaker's linguistic behavior: \eg if $L$ contains the advice ``avoid yellow at all cost!'', then $P(L\,|\,T)$ will be higher if $T$ contains the rule ``yellow kills avatar,'' than if it does not.
+
+% inference alg
+\textbf{Inference algorithm.} The space of possible theories is vast\,---\,exceeding $10^{20}$ configurations for games with just five objects\,---\,making exact Bayesian inference intractable. To approximate the posterior distribution $P(T\,|\,E,\,L)$, we use a particle filter with Metropolis rejuvenations \citep{metropolis1953equation, chopin2002sequential}. We maintain a population of $M=20$ candidate theories and iteratively refine them by: (1)~resampling theories proportional to their posterior probability, and (2)~proposing local modifications guided by observed events and linguistic guidance (see details in Appendix Section~\ref{sec:proposals}). These modify exactly one rule at a time: an object's type, the interaction between a pair of objects, a win condition, a loss condition, or a reward function. They are accepted in proportion to the ratio of posterior probabilities between modified and original theories: $p_\text{accept} = min(1, P(T'\,|\,E,\,L)/P(T\,|\,E,\,L))$ \citep{metropolis1953equation}. This process efficiently approximates the posterior distribution $P(T\,|\,E, L)$ over candidate theories, with each particle $T_i$ assigned a weight $w_i$ proportional to its posterior probability given experience and linguistic guidance. The resulting distribution represents the agent's belief over possible game dynamics and objectives. The agent executes one inference step (1 resampling step + 5 rejuvenation steps) every 20 environment steps, and 20 inference steps every time a new kind of object appears in the scene, or when the agent dies; see full pseudo-code of the inference algorithm in Appendix Section~\ref{sec:pseudo}.
+
+\textbf{Language-guided proposals.} 
+We use the same LM to bias the proposal of game rules\,---\,\eg after receiving the message ``\textit{yellow kills you},'' the LM may propose rules capturing this lethal interaction: 
+\begin{equation*}
+P(r_{\text{new}}\,|\, r_{\text{old}}, E, L, T) \propto \bigl( (P_0(r_{\text{new}}\,|\,E, T) + P_{\text{LM}}(r_{\text{new}}\,|\,\text{prompt}(L, T)) \bigr) /2
+\end{equation*}
+where $r_{\text{new}}$ is a candidate rule (\eg ``yellow kills avatar''), $r_{\text{old}}$ is the current rule, $P_0$ is the base proposal distribution, and $P_{\text{LM}}$ is the probability the language model assigns to that rule given the message. This is implemented by prompting the LM with the received message $L$ and instructing it to answer multiple-choice questions about specific VGDL rules: \eg does the yellow object: 1) kills the avatar, 2) steps back against the avatar, etc.; see detailed prompt in Appendix Section~\ref{sec:prompts}. This process biases inference towards theories containing rules most compatible with received advice, resulting in faster convergence.
+
+% % % % % % % % % % % % % % % 
+% planning
+\subsection{Goal-Directed Planning and Strategic Exploration}
+\label{sec:goal_planning}
+To maximize its expected long-term utility, the agent must balance \textit{exploration}\,---\,gathering information to refine its world model\,---\,and \textit{exploitation}\,---\,leveraging its current understanding to achieve game objectives. Planning is guided by the maximum a posteriori (MAP) theory $T_\text{MAP}$, inferred during Bayesian updates: the agent's best estimate of game rules and objectives. Based on $T_\text{MAP}$ simulations, the agent selects high-level goals, and plans action sequences to achieve them. 
+
+\textbf{Goal sampling.} Based on $T_\text{MAP}$, the agent defines a space of high-level goals as object-object interactions that it can cause in the environment: collisions between the agent, something it can push or shoot, and any other object. Each goal is assigned two values: 1) an \textit{exploitation value} reflecting its contribution to game objectives (\eg higher if it is thought to trigger a reward or a win), and 2) an \textit{exploration value} representing its potential to reduce model uncertainty, measured as the disagreement about what would happen across the $M=20$ candidate world models. Subgoals are sampled in proportion to their combined value, balancing both learning and game progress.
+
+\textbf{Action planning.} To achieve these goals, the agent optimizes 10-step action sequences using $T_\text{MAP}$ for simulation. Initial action plans are refined through a simple genetic algorithm to maximize both game rewards and progress toward goals. To prevent catastrophic errors, the agent performs ten 3-step lookaheads to detect possible deaths or major deviations from the expected reward, triggering replanning when necessary. More details about planning can be found in Appendix Section~\ref{sec:planning_details}. 
+
+
+% % % % % % % % % % % % % % % 
+% language generation
+\subsection{Generating Linguistic Guidance for Others}
+\label{sec:advice_generation}
+The agent generates linguistic advice for future players by sampling from the same speaker model used to evaluate language likelihood during inference\,---\,effectively translating its MAP theory $T_\text{MAP}$ into natural language $L_{\text{generated}} \sim P_{\text{LM}}(L,|,\text{prompt}(T_\text{MAP}))$. This provides optimal speaker modeling when message emitters are computational agents and approximate modeling when they are human. By using the LM both to interpret linguistic guidance and to generate it, the agent captures key aspects of Bayesian Theory of Mind\,---\,modeling how humans communicate their beliefs and how they interpret the beliefs of others through language.
+
+
+% % % % % % % % % % % % % % % 
+% Baselines
+\subsection{Baseline Models}
+We compare our approach to three baselines: 1) \textit{Oracle}: a model that plans to solve the game using ground-truth game rules, 2) \textit{Deep RL}: a Double Deep Q-Network agent implementing pure trial-and-error learning without structured representations \citep{mnih2015human, van2016deep}, and 3) \textit{pure LM}: an LM agent (\textit{LLaMA-3.1-70B}) prompted to reflect, plan and save notes in a scratchpad before each action \citep{yao2022react,nye2021show}; see detailed prompt in Appendix Section~\ref{sec:prompts}. These baselines test the importance of structured representations and goal-directed planning. Note that we do not compare to language-conditioned RL baselines \citep{luketina2019survey} as these methods require training across thousands of episodes to learn language-policy mappings, while our setting involves single-shot linguistic guidance per game. 
+
+
+% % % % % % % % % % % % % % % % % % 
+% Experimental design
+% % % % % % % % % % % % % % % % % % 
+\section{Experimental Paradigm}
+\label{sec:exp_design}
+
+% overview human experiments
+To investigate how humans and computational models integrate experiential and linguistic evidence during learning, we conducted a series of IRB-approved experiments comparing three learning conditions (see Figure~\ref{fig:main}{\color{myblue}a}):
+\begin{enumerate}[left=0.5em, itemsep=1pt, topsep=2pt]
+    \item \textbf{Experience}: Players learn solely through direct interaction with the game.
+    \item \textbf{Experience + human message}: Players receive additional advice from previous human players.
+    \item \textbf{Experience + model message}: Players receive additional advice from previous model players.
+\end{enumerate}
+This design allows us to examine both the effectiveness of linguistic guidance and potential asymmetries in human-model knowledge transfer. In each condition, players had 15 lives to solve four levels of each game, advancing only after completing the current level. 
+
+% human experiment details
+\textbf{Participants.} 
+We recruited 122 participants through Prolific to play five randomly-assigned games. To ensure task engagement while maintaining a representative sample, we excluded participants who failed to complete at least one level in three or more games (final N=120). Participants were randomly assigned to one of three conditions (N=40 each). In social conditions, each participant received advice from a randomly-selected previous player (either human or model) who had completed the game in the experience-only condition. All generated messages were transmitted to a unique receiver in a 1-to-1 mapping. 
+
+\textbf{Procedure.} All participants first completed a brief tutorial game to familiarize themselves with the interface and basic game mechanics. In social conditions, participants read advice from previous players before starting each new game, and during gameplay. After completing each game (either by winning or depleting lives), participants wrote advice ``\textit{to help future players who have not yet played the game.}'' This prompt encouraged participants to distill their learned knowledge into linguistic guidance, see full instructions in Appendix Section~\ref{sec:instructions_human}.
+
+\textbf{Analysis approach.} To evaluate learning efficiency, we tracked both the number of lives required to complete each level and the total proportion of levels completed. We use a normalized area-under-curve (nAUC) metric ($\in[0,1]$) to integrate both proficiency and learning efficiency. To analyze message effectiveness, we manually coded advice content along four dimensions: the fraction of useful information about game dynamics, about loss conditions, about win conditions, and the presence of incorrect information. This coding scheme lets us examine how specific types of linguistic guidance shape exploration and learning outcomes.
+
+\textbf{Computational simulations.} 
+We conducted 20 simulation runs per condition, matching the human sample size to enable direct comparison. The model received the same information as human participants: in social conditions, it processed the same messages (human- or model-generated) that humans received, while in the experience-only condition, it learned purely through interaction. We also ran iterated learning experiments where a sequence of 10 agents, each given two lives, played the game and passed a message to the next agent. This design tests whether partial knowledge can accumulate incrementally across generations, mirroring human cultural learning \citep{tessler2021learning}.
+
+
+% % % % % % % % % % % % % % % % % % 
+% Results
+% % % % % % % % % % % % % % % % % % 
+
+\section{Results}
+
+We first examine how efficiently humans and computational models learn novel games through pure experience, before analyzing how linguistic guidance shapes this process. We then look at human-model transfer, before exploring how our model can accumulate partial knowledge across generations. Our results reveal both striking similarities and systematic differences in learning strategies across humans and models.
+
+% % % % % % % % 
+
+\input{figure_individual}
+
+\subsection{Learning from Experience}
+How efficiently can humans and machines learn novel game dynamics through pure experience? Both demonstrated remarkable sample efficiency, with median participants solving 9 of 10 games and our model solving all 10 games within a 10-life budget (Figure~\ref{fig:individual}). 
+
+However, systematic differences emerged in games requiring specific cognitive capabilities. In \textit{relational}, which demands systematic exploration of object combinations, humans showed a bimodal pattern: 25\% achieved model-like efficiency by systematically testing interactions, while 40\% failed to solve even two out of four levels. This split suggests that while humans can perform systematic experimentation, not everyone defaults to it\,---\,unlike our model which explicitly reasons about information gain. Conversely, in \textit{avoidGeorge}, which requires rapid planning to protect allies, models consistently outperformed humans (median levels: 4 vs 0), likely due to their capacity for accurate short-term planning.
+
+The importance of structured reasoning becomes clear when comparing against baselines. Pure deep RL (double DQN) failed to solve any level within 10 lives, while pure LM agents never solved more than one level per game, often solving none (7/10 games). The stark difference between these baselines and both human and model performance underscores the value of structured theories of game dynamics in supporting efficient exploration and decision-making.
+
+
+% % % % % % % % 
+
+\subsection{Learning from Experience and Human Language}
+Having established baseline learning capabilities, we next examine how linguistic guidance from previous human players shapes exploration and learning outcomes. Our results demonstrate substantial benefits from social learning while revealing key patterns in effective knowledge transmission.
+
+% social learning from human guidance
+\textbf{Benefits of linguistic guidance.} How does linguistic guidance shape learning? Both humans and our model showed significantly faster learning when provided with human-written advice, reducing median attempts needed by 1.75 for humans (4$\to$2.25) and 1.25 for models (2.5$\to$1.25) (see Figure~\ref{fig:social}). To quantify these benefits in terms of learning speed, we computed a normalized area under the learning curve (nAUC). A fixed-effect model controlling for game difficulty revealed significant improvements from linguistic guidance for both humans ({\small $\Delta(\text{nAUC})=0.12$, $p=2.2\times10^{-4}$}) and models ({\small $\Delta(\text{nAUC})=0.04$, $p=3.3\times 10^{-2}$}). 
+These benefits were most pronounced in games with opaque mechanics like \textit{relational}, or multiple hazards like \textit{portals} and \textit{jaws}, where guidance could directly communicate critical interactions. Benefits were smallest in games requiring primarily motor skills like \textit{aliens}, \textit{missileCommand} or \textit{plaqueAttack}. 
+
+\input{figure_social}
+
+% looking at the content of messages
+\textbf{What makes effective guidance?} Analysis of message content revealed systematic patterns in communication and message effectiveness. Most messages (88\%) contained information about game dynamics (``[avoidGeorge] \textit{light blue can transform green into them}''), with many also including information about win (64\%, \eg ``[jaws] \textit{The objective is to stay alive}'') and loss conditions (74\%, \eg ``[avoidGeorge] \textit{you lose if all squares get turned purple}''). A small but notable fraction (11\%) contained errors (\eg ``[relational] \textit{Push all the blue into the orange},'' when blue should contact yellow). Longer messages and those containing detailed win conditions proved particularly beneficial to both models and humans({\small $p=6.3\times10^{-3}$} and {\small $p=0.031$} respectively). Importantly, messages that helped humans also helped models, shown by significant correlations in performance gains across nAUC ({\small $r=0.17$}), lives to first level ({\small $r=0.24$}), and lives to second level ({\small $r=0.16$, all $p<0.02$})\,---\,suggesting shared mechanisms for integrating linguistic and experiential knowledge.
+
+\textbf{How language shapes exploration.} Linguistic guidance systematically altered how players explored game mechanics. Messages warning about dangers significantly reduced costly mistakes: in average, humans and models receiving such warnings experienced between 37\% and 67\% fewer deaths in \textit{avoidGeorge}, \textit{relational}, \textit{jaws}, and \textit{aliens}. Messages about key mechanics accelerated their discovery: in \textit{relational}, players informed about tool creation discovered essential combinations 43\% to 83\% faster, while in \textit{plaqueAttack} they learned to revive allies 43\% to 62\% faster when told about this possibility. However, incorrect advice could also mislead: in \textit{avoidGeorge}, the human player and the model who were wrongly warned about the danger of green blocks (in fact harmless) completely avoided them for the first three episodes, while others players interacted with them in average 5 times in the same period\,---\,demonstrating how unhelpful linguistic advice can also shape direct experience.
+
+
+% % % % % % % % 
+
+\subsection{From Cognitive Models to Learning Partners?} 
+
+Our model demonstrated the ability to efficiently learn from human-generated advice. But can it also help humans in return? Can it generate guidance that is useful to other models and, more importantly, to humans? Leveraging its LM-based advice generation capability (Section~\ref{sec:advice_generation}), our model produced detailed, pedagogical advice that rivaled human teaching. For example, in \textit{preconditions}:
+\begin{quote}
+    ``\textit{Control the darkblue square with arrow keys. Your goal is to kill all gold objects by touching them, earning points along the way. Watch out for green objects\,---\,touching them will kill you unless you have white resources to protect yourself. Collect white resources to safeguard against green, and use them to kill green objects if needed, but be aware that each kill will cost a resource.}''
+\end{quote}
+
+Model-generated guidance significantly improved learning for both humans ({\small $\Delta$(nAUC)$=0.15$, $p<10^{-5}$}) and models ({\small $\Delta$(nAUC)$=0.088$, $p<10^{-8}$}) compared to experience alone. Interestingly, models learned better from model- than human-generated advice ({\small $\Delta$(nAUC)$=0.052$, $p<10^{-10}$}), while these gave humans only a modest advantage ({\small $\Delta$(nAUC)$=0.035$, $p=0.26$, n.s.}).
+
+These asymmetries reveal important differences in human and machine communication. When we had our model generate advice based on human players' trajectories, models still learned better from this model-generated guidance than from human-written messages ({\small $\Delta$(nAUC)$=0.21$, $p<10^{-8}$}). This suggests the asymmetry stems not from differences in knowledge, but from communication style. Human messages often included metacognitive strategies (``\textit{take time to look for safe patterns}''), analogies (``\textit{orange is like terminator}''), or emotional content (``\textit{[I] was left very confused}'')\,---\,aspects that human learners readily use but our model finds harder to interpret. These differences highlight the potential and challenges for language-mediated human-machine collaborative learning. We show more examples of human- and model-generated messages in Appendix Section~\ref{sec:example_messages} and on our \href{http://52.90.254.164/game1/demo}{\textbf{website}}.
+
+Ablating language-guided proposals in our model leads to a significant performance drop compared to the full version ({\small $\Delta(\text{nAUC})=-0.058$, $p=7.2\times 10^{-4}$}). This ablated version still leverages language likelihood, which lets it outperform learning from experience alone ({\small $\Delta(\text{nAUC})=-0.030$, $p=5.7\times 10^{-3}$}), see Method Section~\ref{sec:model_inference} and Appendix Figure~\ref{fig:proposal_ablation}.
+
+
+\begin{figure}[!h]
+    \centering
+    \begin{subfigure}[b]{0.5\textwidth}
+        \centering
+        \includegraphics[width=0.495\linewidth]{figures/human_all.pdf}
+        \includegraphics[width=0.48\linewidth]{figures/machine_all.pdf}
+        \caption{}
+        \label{fig:median_plot}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/comp.pdf}
+        \caption{}
+        \label{fig:comparison}
+    \end{subfigure}
+    \caption{\textbf{Bidirectional human--machine learning.} a) Median performance across games for humans and models learning from experience alone (blue), or experience combined with either human-generated (orange) or model-generated (green) linguistic guidance (N=10, shaded: interquartitle range). b) Performance improvements over individual learning baselines for each game (error bar: sem).}
+    \label{fig:bidirectional_learning}
+    \vspace{-0.2cm}
+\end{figure}
+
+\textbf{Variability across games:} Our results reveal interesting patterns in the success and failures of linguistic guidance (Figure~\ref{fig:comparison}). Models learning from other models show consistent benefits across all games because models generate more comprehensive messages and process advice more reliably than humans on average. In contrast, human learners show minimal improvements in games requiring rapid reactions and precise motor control (\textit{portals}, \textit{plaqueAttack}, \textit{aliens}, \textit{missileCommand}), where linguistic advice cannot substitute for motor practice. Models struggle to learn from humans in \textit{relational}, where humans often provide imprecise descriptions of complex rule interactions, and \textit{plaqueAttack}, where humans frequently omit important mechanics they discovered. In contrast, all learners benefit from both human and model advice in games like \textit{avoidGeorge}, where the critical strategy is non-obvious, and \textit{beesAndBirds}, \textit{jaws}, and \textit{pushBoulders}, where key dangers are memorable and straightforward to describe. These patterns suggest that social learning strategies like selecting high-performing teachers or aggregating multiple sources of advice could mitigate some failure cases.
+
+% % % % % % % % 
+
+\subsection{Generational Learning}
+
+While the previous experiments allowed social learners to benefit from fully explored game mechanics, real-world learning often relies on partial and imperfect knowledge transmission. To investigate whether our model could replicate this gradual accumulation of knowledge, we designed an iterated learning experiment inspired by \citet{tessler2021learning}. In this setting, each agent interacts with the game environment for only two lives before generating advice to the next agent. This cycle continues across 10 generations for each of the 10 games, with performance tracked generation by generation.
+
+Our results show that learning reliably accumulates across generations in all games where models don't already achieve mastery from generation 1 (\textit{preconditions} and \textit{aliens}) (Figure~\ref{fig:iterated}). Some games reached near-complete mastery by Generation 2, while others showed more gradual improvements. A fixed-effect model controlling for game variability confirmed this trend, showing significant improvements over the first generation for all subsequent ones ({\small $\Delta(\text{nAUC})_{i>1}\in[0.44,0.57]$, all $p<10^{-10}$}). However, in \textit{plaqueAttack} and \textit{relational}, we observe occasional regressions where later generations underperform earlier ones, highlighting the brittleness of single-teacher transmission. This phenomenon could be mitigated through the integration of multiple teachers or teacher selection \citep{kendal2018social, schultner2024feature}. Together, these findings indicate that agents can build upon fragmented experiences to gradually refine their world models over generations, mirroring learning dynamics observed in human populations \citep{tessler2021learning}.
+
+
+\input{figure_iterated}
+
+
+% % % % % % % % % % % % % % % % % % 
+% Discussion
+% % % % % % % % % % % % % % % % % % 
+
+\section{Discussion}
+% results summary
+Several findings suggest our model captures key aspects of how humans integrate experiential and linguistic evidence during learning\,---\,achieving human-like sample efficiency and benefiting from advice with a $\sim$40\% reduction in attempts needed. Linguistic input shaped exploration patterns for both humans and models, accelerating the discovery of key mechanics and reducing costly mistakes. Beyond individual learning, we showed that knowledge can accumulate across generations through iterated learning, with agents progressively refining their understanding over time. Finally, our experiments revealed that model-generated advice can effectively support human learners, suggesting the potential for bidirectional knowledge exchange between humans and machines.
+
+% representational alignment through library learning and language-transmission
+Our results suggest that, while VGDL only provides a coarse approximation of human game representations, it is sufficiently aligned to capture aspects of human social learning and enable bidirectional knowledge transfer between humans and models. Extending our model with library learning methods \citep{ellis_dreamcoder_2020, wong_leveraging_2021} could let us model the emergence of shared representational primitives through linguistic interaction, potentially driving representational convergence rather than requiring pre-aligned representations.
+
+% double edge sword of pedagogy
+Our experiments show that linguistic guidance reliably shapes exploration, generally leading to faster and safer learning trajectories. However, this influence can sometimes be detrimental when the transmitted information is incorrect or ambiguous. This mirrors findings in human learning, where pedagogical input restricts exploration sometimes in detrimental ways\,---\,a phenomenon known as the ``double-edged sword of pedagogy'' \citep{bonawitz2011double, csibra2009natural}. This challenge relates to research showing how children become increasingly sophisticated in their evaluation of testimony \citep{harris2018cognitive}, integrating it with their prior causal theories \citep{sobel2013knowledge}. For agents to fully benefit from linguistic guidance, future work should explore mechanisms for meta-cognitive reasoning, allowing them to assess the quality, reliability, and usefulness of advice, and to adapt their exploration accordingly.
+
+% future work
+This paper opens several avenues for future work. Human-generated messages often include game abstractions, high-level strategies, and planning heuristics that our model currently cannot leverage. Extending the framework to interpret and learn from these richer forms of guidance\,---\,\eg through inference of auxiliary reward functions, planning abstractions and strategies\,---\,could unlock enhanced social learning capabilities. Beyond passive learning, our model could be further extended to make decisions about who to learn from based on perceived expertise or success\,---\,an capacity known as prestige-based social learning \citep{kendal2018social, schultner2024feature}. Finally, one limitation is that our implementation is tailored to the VGDL game space. Scaling to more open-ended game spaces will require advances in program synthesis and probabilistic inference over richer state and action spaces. Leveraging recent progress in probabilistic programming \citep{cusumano2019gen, lew2023sequential} and direct inference over Python code \citep{tang2024worldcoder} could provide the computational efficiency and expressiveness needed to model more complex, dynamic environments.
+
+Finally, our results point to exciting possibilities for human-machine collaborative learning. Our model not only benefits from human-generated guidance but also contributes back through effective, pedagogical advice\,---\,closing the learning loop. This demonstrates a first step toward bidirectional learning systems capable of supporting human learners. Building on this foundation, the future directions outlined above\,---\,such as handling richer linguistic guidance, adaptive trust in information sources, and scaling to open-ended domains\,---\,could further enhance this collaboration. Achieving these advances would represent a major step toward AI systems that not only learn efficiently but also teach, collaborate, and adapt within complex social learning networks, augmenting collective intelligence in both artificial and human communities \citep{colas2022language, brinkmann2023machine, collins2024building}.
+
+\clearpage
+\subsection*{Acknowledgements}
+Cédric Colas is partly funded by the European Union’s Horizon 2020 research and innovation programme under the Marie Skłodowska-Curie grant agreement No 101065949.
+This project was supported by a Intel and the National Science Foundation under grants CCF-2217064 and IIS-2212310. Research was additionally sponsored by the Department of the Air Force Artificial Intelligence Accelerator and was accomplished under Cooperative Agreement Number FA8750-19-2-1000. The views and conclusions contained in this document are those of the authors and should not be interpreted as representing the official policies, either expressed or implied, of the Department of the Air Force or the U.S. Government. The U.S. Government is authorized to reproduce and distribute reprints for Government purposes notwithstanding any copyright notation herein.
+
+\subsection*{Author Contributions}
+Cédric Colas led the development of the computational model, conducted simulation experiments, and wrote the initial draft of the paper. Tracey Mills and Ben Prystawski led the design and implementation of the human experiments, including participant recruitment and data collection. Michael Henry Tessler, Noah Goodman, Jacob Andreas, and Joshua Tenenbaum contributed to the formulation of research questions, the high-level design of the computational framework, and editing the manuscript. All authors provided feedback and helped shape the final version of the paper.
+
+% % % % % % % % % % % % % % % % % % 
+% THE END
+% % % % % % % % % % % % % % % % % % 
+
+\bibliographystyle{plainnat}
+
+% \setlength{\bibleftmargin}{.125in}
+% \setlength{\bibindent}{-\bibleftmargin}
+
+\bibliography{biblio}
+
+% \input{checklist}
+
+
+\input{appendix}
+
+\end{document}

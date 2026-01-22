@@ -1,0 +1,210 @@
+\newpage
+\appendix
+\appendixpage % This creates a main "Appendix" title
+
+\section{Extended Related Work}
+\label{sec:related_work}
+
+\textbf{Language and RL.} Language has emerged as a powerful tool to enhance reinforcement learning (RL) by conveying state abstractions \citep{narasimhan_grounding_2018}, world dynamics \citep{zhong2020rtfm}, auxiliary reward functions \citep{goyal2019using}, and task decompositions \citep{shridhar_alfworld_2021, sharma2021skill}. Its inherent compositionality and abstraction capabilities allow agents to pursue more abstract goals \citep{jiang_language_2019}, generalize effectively across diverse environments \citep{zhong2020rtfm} and goals \citep{hill_emergent_2019, colas2020language}, and structure long-term decision-making more effectively \citep{hu_hierarchical_2019, chen_ask_2021}. Despite these advances, most language-based RL approaches rely on substantial amounts of paired data to ground linguistic information in agent experience, limiting their scalability and resemblance to human-like social learning. Language models (LMs) promise more flexible combination of language and decision-making \citep{ahn2022can, huang2022language}, yet they struggle to learn complex embodied skills that require low-level perception and temporally extended actions \citep{valmeekam2023can, paglieri2024balrog}. \citet{nottingham2023embodied} use LLMs to generate complete world model hypotheses that are then verified through experience.
+Our approach introduces a Bayesian framework that treats experience and language as two complementary sources of evidence in the inference of world models. This joint inference enables rapid adaptation to new linguistic inputs and tasks from the very first interaction, bypassing the need for extensive paired data. 
+
+\textbf{Bayesian models of social cognition.} Bayesian models of social cognition have proven to be powerful tools for modeling theory of mind (ToM)—the ability to infer the hidden goals, beliefs, and intentions of others from observable behavior or linguistic cues \citep{baker2011bayesian, baker2017rational, frank2012predicting, goodman2016pragmatic}. These models formalize social inference as an inverse planning problem, where observers assume that agents act approximately rationally towards their goals and use this assumption to infer likely mental states \citep{baker2011bayesian, baker2017rational}. Extensions of these frameworks to language understanding have resulted in the \textit{Rational Speech Acts} model, which interprets communication as recursive social reasoning: listeners reason about what a speaker intends to convey based on the assumption that speakers choose utterances optimally, given their own beliefs \citep{frank2012predicting, goodman2016pragmatic}. More recent work integrates Bayesian reasoning with modern machine learning to enable richer social inferences. For instance, \citep{zhi2023language} leverage large language models (LLMs) as priors in a Bayesian goal inference system, allowing for the efficient suggestion and evaluation of likely goals in complex environments. Similarly, \citep{ying2024understanding} introduce a language-augmented ToM model that translates natural language statements about beliefs into formal epistemic representations, enhancing agents' ability to reason about others' knowledge and intentions. By combining linguistic input with structured probabilistic models, these approaches extend traditional ToM beyond purely behavioral cues, opening new avenues for interactive and socially aware AI agents \citep{velez2021learning}. Our work builds on these ideas by leveraging Bayesian inference to jointly interpret linguistic and experiential data, allowing agents to efficiently acquire world models from sparse social interactions.
+
+
+\section{VGDL: Game Primitives, State and Action Spaces}
+\label{sec:vgdl_primitives}
+
+We work with a subset of the VGDL domain. Here are the possible types of avatars:
+\begin{itemize}[left=0.5em, itemsep=1pt, topsep=3pt]
+    \item \textit{MovingAvatar}: controllable player that can move in the four directions with a certain \texttt{speed} based on keyboard presses
+    \item \textit{ShootAvatar}: MovingAvatar that can also shoot objects \texttt{stype} when the player presses the space bar
+    \item \textit{FlakAvatar}: ShootAvatar that can only move sideways and always shoot upwards.
+\end{itemize}
+
+Here are the possible object types and their \texttt{parameters}:
+\begin{itemize}[left=0.5em, itemsep=1pt, topsep=3pt]
+    \item \textit{Immovable}: object that cannot move
+    \item \textit{Flicker}: object that disappears after \texttt{total} steps
+    \item \textit{SpawnPoint}: object that spawn objects \texttt{stype} with probability \texttt{p}
+    \item \textit{ResourcePack}: object that can be collected (see interaction \textit{addResource} and \textit{removeResource})
+    \item \textit{Passive}: object that can be pushed (see interaction \textit{bounceForward})
+    \item \textit{Missile}: object that moves in one direction with a certain \texttt{speed} and an original \texttt{orientation}. They can change direction (see interactions \textit{turnAround} and \textit{reverseDirection}
+    \item \textit{Bomber}: the combination of a missile and a spawner (with their combined parameters)
+    \item \textit{Chaser}: object that moves in the direction of the nearest target object \texttt{stype}, with a certain \textit{speed}
+    \item \textit{RandomNPC}: object that moves in a random direction with a certain \texttt{speed}
+    \item \textit{Portal}: object that can teleport another object contacting it to another exit object (see interaction \textit{teleportTo}).
+\end{itemize}
+All moving objects move every \texttt{cooldown} environment steps. 
+
+Interactions describe what happens when two objects contact. Here are the possible interaction types and their \texttt{parameters}:
+\begin{itemize}[left=0.5em, itemsep=1pt, topsep=3pt]
+    \item \textit{noInteraction}: nothing happens
+    \item \textit{killSprite}: the second object kills the first object
+    \item \textit{transformTo}: the second object transforms the first object into a third object \texttt{stype}
+    \item \textit{removeResource}: the second object decreases the count of \texttt{resource} from the first object
+    \item \textit{addResource}: the second object increases the count of resource of the first object
+    \item \textit{killIfHasLess}: the second object kills the first if it has less than 1 resource \texttt{stype}
+    \item \textit{stepBack}: objects step back (second steps back first, if not possible the second does)
+    \item \textit{bounceForward}: the second object pushes the first if possible (e.g., unless it is blocked)
+    \item \textit{turnAround}: the first object (a missile) does one block down and switches direction when encountering the second object
+    \item \textit{reverseDirection}: the first object (a missile) reverses direction when encountering the second object
+\end{itemize}
+killSprite and transformTo interactions can further lead to a positive (+1), negative (-1) or null (0) reward. 
+
+Lose conditions can be:
+\begin{itemize}[left=0.5em, itemsep=1pt, topsep=3pt]
+    \item \textit{Timeout}: the player loses if it runs out of time before solving the task
+    \item \textit{CountIsZero}(objs): the player loses if at least one of the objects \texttt{objs} has no remaining instances in the game. 
+\end{itemize}
+
+Win conditions can be:
+\begin{itemize}[left=0.5em, itemsep=1pt, topsep=3pt]
+    \item \textit{Survive}: the player wins if it survives long enough
+    \item \textit{CountIsZero}(objs): the player wins if the count of all objects \texttt{objs} goes to zero (e.g., they were all killed or disappeared)
+\end{itemize}
+
+\textbf{Perception and action.}
+Players have five possible actions: four directional moves (arrow keys) and a shoot action (space bar) when the game includes a \textit{ShootAvatar} or a \textit{FlakAvatar}. Computational agents also have access to a NOOP action, while human players can simply choose not to act. After taking a non-NOOP action, computational agents must wait for 4 environment steps before being able to take a new one, a way of capturing human reactive time (5 fps). The game runs at 20 frames per second. Humans perceive the game visually, with the current reward displayed at the top (see Figure~\ref{fig:game_example}), whereas computational agents perceive symbolic states consisting of object properties (object id, color, position), rewards, and win/loss events. 
+
+
+\section{Inference Pseudo-Code}
+\label{sec:pseudo}
+Algorithm~\ref{alg:smc} shows the pseudo-code of the inference algorithm\,---\,a particle filter with Metropolis rejuvenations\,---\,used to update the agent's beliefs about possible games it might be playing, supported by experiential and linguistic evidence \citep{del2006sequential, metropolis1953equation}. The \textit{Perturb} operator replaces one rule of the VGDL game description at a time, according to guided proposals (see Appendix Section ~\ref{sec:proposals} below).
+
+\input{inference_alg}
+
+\section{Guided Proposals}
+\label{sec:proposals}
+
+We use biased proposals to initialize the set of 20 candidate theories and to generate rejuvenation moves (\textit{Perturb} operator in Algorithm~\ref{alg:smc}). These proposals are guided by both experience and linguistic evidence, accelerating convergence towards theories that better explain the agent's observations.
+
+Experience-driven proposals bias the sampling process in the following ways: 
+\begin{itemize}[left=0.5em, itemsep=1pt, topsep=3pt]
+    \item objects observed to have moved cannot be assigned an object type incompatible with movements (e.g., \textit{Immovable}, or \textit{Flicker}),
+    \item objects moving in one direction are more likely to be assigned type object types that move linearly (\textit{Missile} and \textit{Bomber} than object types that allow movements in all directions (\textit{RandomNPC},, \textit{Chaser}),
+    \item objects pairs involved in collisions preceding observed rewards are more likely to be assigned reward-generating interactions.
+\end{itemize}
+
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/machine_proposal_ablation.pdf}  
+    \caption{\textbf{Ablation of language-guided proposals.} a) Median performance across games for models learning from experience alone (blue), or experience and language, using language likelihood and language-guided proposals (orange), or ablating language-guided proposals (green). (N=20, error bar: interquartile range).}
+    \label{fig:proposal_ablation}
+    \vspace{-0.2cm}
+\end{figure}
+
+
+\section{Details about Planning}
+\label{sec:planning_details}
+
+Our model strategically balances curiosity-driven exploration with goal-directed exploitation, mirroring human problem-solving strategies \citep{tsividis2021human}. From the current best theory $T_\text{MAP}$, we generate candidate subgoals: specific collisions between pairs of objects that the agent can cause to occur by either touching another object itself, or by pushing or spawning an object onto it. Candidate subgoals are assigned values based on their exploration and exploitation potentials:
+\begin{equation*}
+\text{Value}(g) = \text{ExplorationValue}(g) + \text{ExploitationValue}(g).
+\end{equation*}
+
+The exploration value measures disagreement between theories in the current population:
+\begin{equation*}
+\text{ExplorationValue}(g) = 1 - \frac{\max_{i} \text{count}(i\,|\,g)}{\sum_{i} \text{count}(i\,|\,g)}
+\end{equation*}
+where $\text{count}(i\,|\,g)$ is the count of theories assigning interaction type $i$ to subgoal $g$.
+
+The exploitation value rewards key game mechanics:
+\begin{equation*}
+\text{ExploitationValue}(g) = 
+\begin{cases}
+10 & \text{if $g$ contributes to win condition} \\
+8 & \text{if $g$ protects essential resources} \\
+6 & \text{if $g$ creates useful tools} \\
+2 & \text{if $g$ collects resources or rewards}\\
+0 & \text{else}
+\end{cases}
+\end{equation*}
+
+To achieve these goals, the model evolves short 10-step action sequences (\eg \textit{move left, shoot, move up}) through stochastic search, using $T_\text{MAP}$ to simulate outcomes. Action plans are iteratively mutated and refined over three generations using a simple genetic algorithm, where mutations crop and regrow action sequences from a uniformly sampled mid-point. Each sequence $a$ is evaluated according to:
+\begin{equation*}
+V(a) = R_{\text{game}}(a) + R_{\text{goal}}(a) + R_{\text{win/loss}}(a),
+\end{equation*}
+where $R_{\text{game}}$ is the game's reward function under $T_\text{MAP}$, $R_{\text{goal}}$ rewards progress toward the selected subgoal (between 0 and 1), and $R_{\text{win/loss}}$ provides +100 for winning and -100 for losing.
+
+Additionally, the model performs 10 3-step lookaheads to avoid catastrophic errors, triggering replanning when the originally predicted value deviates significantly from the distribution of values for newly simulated trajectories:
+\begin{equation*}
+V(a_{\text{original}}) > \max_{i \in 1...10} V(a_{\text{lookahead}_i}).
+\end{equation*}
+This safety mechanism prevents the agent from executing plans that appeared promising under limited simulation but fail under more extensive testing, or when unexpected changes in the environment render the original plan ineffective.
+
+\section{Instructions for Human Data Collection}
+\label{sec:instructions_human}
+
+Before playing the games, participants read the following instructions:
+\input{prompts/human_instructions}
+
+When starting each game, participants in Condition 1 received no game specific advice, as shown in Figure~\ref{fig:game_instr_cond1_screenshot}, while participants in Conditions 2 and 3 saw a message from a previous player, as shown in Figure~\ref{fig:game_instr_cond23_screenshot}. Players in Conditions 2 and 3 can still read the message as they play.  After completing each game,  participants in all conditions were asked to describe the game to a future player, as shown in  Figure~\ref{fig:message_instr_screenshot}. In the generational learning study, players could see the message from the previous player as they are asked to write their own, but could not copy-paste it. This was aimed at getting participants to engage and write a message of their own, as we found some participants to simply copy and paste messages containing false information without updating them in our pilot study. 
+
+\begin{figure}[H]
+    \centering
+    % First Column: (a) and (b) stacked vertically
+    \begin{minipage}{0.37\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/instructions/individual_game_instructions.pdf}
+        \subcaption{Game play, Condition 1.}
+        \label{fig:game_instr_cond1_screenshot}
+        
+        \vspace{0.3cm} % Small space between images
+
+        \includegraphics[width=\linewidth]{figures/instructions/social_game_instructions.pdf}
+        \subcaption{Game play, Conditions 2 and 3.}
+        \label{fig:game_instr_cond23_screenshot}
+    \end{minipage}
+    \hspace{0.01\linewidth}
+    % Second Column: (c)
+    \begin{minipage}{0.6\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/instructions/message_instructions.pdf}
+        \subcaption{After playing the game.}
+        \label{fig:message_instr_screenshot}
+    \end{minipage}
+
+    \caption{Screenshots of the game screens for the different experimental conditions. (a) Condition 1: individual gameplay instructions. (b) Conditions 2 and 3: social gameplay instructions. (c) Message interface shown to participants for writing advice to future players. Note that players in the social conditions can see the message during gameplay.}
+    \label{fig:game_instructions}
+\end{figure}
+
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.6\linewidth]{figures/instructions/individual_game_instructions.pdf}
+%     \caption{Screenshot of an example game screen shown to participants in Condition 1 during gameplay.}
+%     \label{fig:game_instr_cond1_screenshot}
+% \end{figure}
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.6\linewidth]{figures/instructions/social_game_instructions.pdf}
+%     \caption{Screenshot of an example game screen shown to participants in Conditions 2 and 3 during gameplay.}
+%     \label{fig:game_instr_cond23_screenshot}
+% \end{figure}
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.6\linewidth]{figures/instructions/message_instructions.pdf}
+%     \caption{Screenshot of an example screen shown to participants in all conditions after completing a game, when writing a message to a future player. Images of each level of the game seen by the participant are displayed to remind the participant of game elements. }
+%     \label{fig:message_instr_screenshot}
+% \end{figure}
+
+\section{Computational Resources}
+\label{sec:compute}
+The model requires a GPU to run the LM, we use NVIDIA A100 (80Gb). We use prompt caching using the vLLM library to speed up the generation of proposals. Simulation runs vary in function of game complexity (slower with more objects) and the learning speed of the agent (runs end early when all levels are solved), taking anywhere between an hour and a day, depending on games and conditions. 
+
+\section{Example Messages}
+\label{sec:example_messages}
+
+Below are example messages generated by humans and model players in the social learning experiments. 
+
+\input{messages_examples}
+
+\section{Prompts}
+\label{sec:prompts}
+
+\input{prompts/likelhood_prompt}
+\input{prompts/proposal_prompt}
+\input{prompts/llm_agent}

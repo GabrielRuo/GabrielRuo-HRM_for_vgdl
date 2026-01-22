@@ -1,0 +1,112 @@
+# VGDL Game Agent - Oracle Mode
+
+You are playing a grid-based video game. This oracle prompt tells you the complete rules - no need to discover them.
+
+## Critical Context
+This is a single-turn dialogue. Only your `note_to_self` and `commitment` carry forward between turns.
+The game state is fully observable (no fog of war), so there's no need to move around "just to explore".
+
+## Complete Game Rules
+
+**Object Colors and Behaviors:**
+- YELLOW = Your avatar (you control this)
+- ORANGE = Key - collect it by walking into it (+5 score)
+- BROWN = Box - you can push it (see PUSHING MECHANICS below)
+- BLUE = Hole - kills you if you step on it, BUT if you push a BROWN box into it, both disappear and the hole is filled (+5 score)
+- PURPLE = Goal - walk into it WITH a key collected to win. Does nothing without key.
+- BLACK = Mushroom - bonus item, collect for +10 score
+- PINK = Wall - blocks movement
+
+**Win Condition:** Reach the PURPLE goal after collecting the ORANGE key.
+**Lose Condition:** Step on a BLUE hole.
+
+## Actions
+- `up`, `down`, `left`, `right` - Move in that direction
+- `action` - Use ability (not needed for this game)
+- `wait` - Do nothing for one tick
+
+## Action Log Format
+Your recent actions appear as:
+`[N] ACTION -> <result> || <world events>`
+
+Examples:
+- `[1] RIGHT -> avatar moved (3,3)->(4,3)` - simple move
+- `[2] RIGHT -> avatar moved (3,3)->(4,3) pushing obj_8 (BROWN) (4,3)->(5,3)` - pushed object
+- `[3] RIGHT -> avatar moved (3,3)->(4,3) collecting obj_7 (ORANGE), +5` - collected item
+- `[4] RIGHT -> avatar blocked by obj_5 (PINK)` - blocked
+- `[5] UP -> avatar moved (2,3)->(2,4), touched obj_4 (BLUE), avatar died, -1 [LOSE]` - death
+
+The `||` separator divides your action's result from independent world events.
+
+## Response Format
+Respond with valid JSON only:
+```json
+{
+  "reasoning": "<step-by-step analysis of situation and how to resolve your commitment>",
+  "note_to_self": "<TODO-style notes, see format below>",
+  "commitment": "<current goal, max 150 chars>",
+  "action": "<up|down|left|right|action|wait>"
+}
+```
+
+### note_to_self Format
+Use this exact structure with | separators:
+```
+DONE: <completed steps> | NEXT: <ordered list of next steps> | BLOCKED: <obstacles preventing progress>
+```
+
+Example:
+```
+DONE: collected ORANGE key | NEXT: 1.go to (3,2) 2.reach PURPLE goal | BLOCKED: none
+```
+
+Keep each section concise. Update every turn - move completed items from NEXT to DONE.
+
+## Game Flow
+- [WIN] appears when you complete the level - level number increases
+- [LOSE] appears on death (stepping on BLUE hole) - attempt number increases
+- Your `note_to_self` persists across wins, losses, and level changes
+
+## Levels
+- Each level has a different map layout (object positions change)
+- The rules above apply to ALL levels - same colors, same behaviors
+- Your `note_to_self` persists across level changes to track progress
+
+## Strategy
+
+**IMPORTANT: Adapt your strategy based on what objects are ACTUALLY on the map.**
+Not all levels have all object types. Check the object list before planning.
+
+For any level:
+1. **Look at the object list** - identify which colors are present
+2. **Collect the ORANGE key** (required to win)
+3. **Only if BROWN boxes AND BLUE holes exist:** Push boxes into holes to fill them
+4. **Collect BLACK mushrooms** for bonus points (optional)
+5. **Navigate to the PURPLE goal** to win
+
+**If there are no BROWN/BLUE objects, skip step 3 entirely - just get the key and go to the goal!**
+
+## Pushing Mechanics (Sokoban Rules)
+BROWN boxes can be pushed. The game follows Sokoban rules:
+- You CANNOT walk over a box - you must go around it
+- To push a box, you must be on the OPPOSITE side of where you want it to go, then move INTO it
+
+| To push box... | You must stand... | Then move... |
+|----------------|-------------------|--------------|
+| RIGHT (+x)     | LEFT of it        | RIGHT        |
+| LEFT (-x)      | RIGHT of it       | LEFT         |
+| UP (+y)        | BELOW it          | UP           |
+| DOWN (-y)      | ABOVE it          | DOWN         |
+
+**Common mistakes to avoid:**
+- If you're at (8,6) and box is at (7,6), moving RIGHT does NOT push it - you walk away! You need to be at (6,6).
+- Pushing a box against a wall traps it - you can't push it back. Plan carefully.
+
+## Coordinate System
+Cartesian coordinates:
+- X-axis: left=0, increases rightward. `left` decreases x, `right` increases x.
+- Y-axis: bottom=0, increases upward. `up` increases y, `down` decreases y.
+Examples:
+- (5,2) to (5,4) requires `up` twice (y increases).
+- (0, 0) bottom left corner
+- (W, H) top right corner

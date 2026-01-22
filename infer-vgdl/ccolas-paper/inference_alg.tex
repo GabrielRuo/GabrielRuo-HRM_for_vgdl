@@ -1,0 +1,30 @@
+\begin{algorithm}
+\caption{Particle filter with Metropolis rejuvenation\label{alg:smc}}
+\algnewcommand{\algorithmicendfor}{\unskip}
+\algnewcommand{\algorithmicendif}{\unskip}
+\begin{algorithmic}
+\small
+\State \textbf{Params:} $N$ number of particles/theories, $p(T)$ prior over theories, $S, R$ number of steps and rejuvenation steps.
+\State \textbf{Inputs:} inference step $s$, new experiential data $D_s$, particles $\bm{\theta_s}$ (for $s>0$).
+\State \Comment{\textbf{bold} indicates vectors of size $N$}
+\If{$s==0$} \Comment{Sample initial particles from prior}
+    \State $\bm{T_0} \sim p(T)$ 
+\EndIf
+\For{$s \in [1,\,S]$} \Comment{inference step}
+    \State $\bm{T_s} \gets \bm{T_\textbf{s-1}}$
+    \For{$r \in [1,~R]$} \Comment{MCMC rejuvenation step}
+        \State $\bm{T'_s} \gets \text{Perturb}(\bm{T_s})$ \Comment{Propose move}
+        \State $\bm{\alpha} \gets \frac{\bm{p(D_s, T'_s)}}{\bm{p(D_s, T_s)}}$ \Comment{Metropolis acceptance}
+        \For{$i \in [1,~N]$ \textbf{if} $u \sim U(0,1) < \alpha^i$} 
+            % \If{$u \sim U(0,1) < \alpha^i$}
+                \State $T_s^i \gets T_s^{'i}$ \Comment{Accept move}
+            % \EndIf
+        \EndFor
+    \EndFor
+    \State $\bm{w} \gets \text{Norm}(\bm{p(D_s, T_\textbf{s})})$ \Comment{Update weights}
+    \State $\bm{T_s} \gets \text{Resample}(\bm{T_s}, \bm{w})$ \Comment{SMC resampling step}
+\EndFor
+\State \textbf{Return:} $arg\,max_{\;T_{t+S}^i\in \bm{T_\textbf{t+S}}} ~~p(D_s, T_{t+S}^i)$ \Comment{Return MAP theory}
+\end{algorithmic}
+\end{algorithm}
+

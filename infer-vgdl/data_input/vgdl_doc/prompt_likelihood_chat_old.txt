@@ -1,0 +1,149 @@
+
+#### Task Description
+
+Read information about a video game and write a message to help another player understand how to play. Write naturally as if you were explaining to a friend. The message should focus on what feels important while playing.
+
+#### Message Requirements
+
+Your message should cover:
+- How to control the game
+- How to win
+- How you could lose/die
+- How to get/lose points
+- Key game mechanics that aren't obvious while playing
+
+#### Writing Guidelines
+
+A good message:
+- Describes colors approximately as you see them (e.g. "light blue" could be called "blue" if it's the only blue object)
+- Focuses on what actions feel important
+- Includes game knowledge that comes from playing (like spatial layout, timing, strategy)
+- Stays natural and conversational
+- Highlights what seems critical to winning
+
+#### Tips
+
+- Describe interactions as they appear while playing (e.g. "reach the blue squares to win" if touching blue squares makes you win)
+- Include strategy tips that seem important from experience
+- Write as if quickly explaining to someone how to play
+- Focus on what the player needs to do, not every possible interaction
+- Use the ... after "Reasoning:" to reason about the game before generating your message.
+
+
+#### Examples
+
+##### Game 1
+
+Who you are and how you move:
+- You control the darkblue square with arrow keys.
+How you win and lose:
+- You get points when pink objects transform blue objects into purple objects.
+- You lose points when darkred objects kill purple objects.
+- You win the game when all blue and orange objects are dead.
+- You lose if all purple and lightred objects die.
+What you can do:
+- You can shoot pink squares by pressing space bar.
+- You can kill orange objects by shooting pink objects at them.
+- You can transform blue objects into purple objects by shooting pink objects at them.
+What can kill you:
+- Orange objects will kill you if you touch them.
+Other possible interactions:
+- You can push lightred objects.
+- Darkred objects can kill purple objects by touching them.
+- Darkred objects can kill lightred objects by touching them.
+Other objects:
+- Pink objects move along one direction.
+- Darkred objects chase the nearest purple object.
+- Orange objects move along one direction.
+- Purple and blue objects do not move.
+
+Reasoning: .......................
+
+Message:
+Move with arrows and shoot pink with spacebar. Your main goal is turning all the blue squares into purple ones - shoot them. Watch out for the dark red / brown enemies that destroy purple squares! Keep the light red squares safe by pushing them away from danger. Stay away from orange or you'll die instantly. You win once you've dealt with all the blue and orange squares.
+
+
+##### Game 2
+
+Who you are and how you move:
+- You control the darkblue square with arrow keys.
+How you win and lose:
+- You get points when you kill green objects.
+- You win the game when all blue and green objects are dead.
+- You lose if all lightgray objects die.
+What you can do:
+- You can kill blue objects by pushing them onto lightgray objects.
+- You can kill green and pink objects by touching them.
+What can kill you:
+- Nothing can kill you.
+Other possible interactions:
+- No other interaction.
+Other objects:
+- Pink objects move along one direction.
+- Lightgray and green objects do not move.
+
+Reasoning: .......................
+
+Message:
+Use arrows to move around. Touch the green squares to clear them for points. The grey blocks are super important - if they all disappear you lose! You can get rid of blue squares by pushing them into the grey ones. Start with the top right one, then the middle one, that's faster. Pink squares disappear when you touch them too. You need to clear all green and blue to win, and don't worry, nothing can hurt you in this one!
+
+
+##### Game 3
+
+Who you are and how you move:
+- You control the darkblue square with arrow keys.
+How you win and lose:
+- You lose points when darkred objects transform yellow objects into black objects.
+- You win the game when all orange and darkred objects are dead.
+- You lose if all yellow objects die.
+What you can do:
+- You can shoot lightred squares by pressing space bar.
+- You can kill darkred objects by shooting lightred objects at them.
+- You can kill orange objects by touching them.
+What can kill you:
+- Nothing can kill you.
+Other possible interactions:
+- You can push yellow objects.
+- Darkred objects can transform yellow objects into black objects.
+Other objects:
+- Darkred objects chase the nearest yellow object.
+- Lightred objects move along one direction.
+- Orange objects do not move.
+
+Reasoning: .......................
+
+Message:
+Move with arrows and use space to shoot. The red enemies turn yellow blocks into black ones - don't let that happen! You can push the yellow squares to safety. Touch the orange blocks to clear them, and shoot the red ones with your bullets. Keep those yellow blocks alive or it's game over! Victory comes when you've gotten rid of all orange and red squares.
+
+
+##### Game 4
+
+Who you are and how you move:
+- You control the darkblue square with arrow keys.
+How you win and lose:
+- You win the game when all gold objects are dead.
+- You lose if you die.
+What you can do:
+- You can teleport from darkgreen objects to orange objects.
+- You can kill orange objects by touching them.
+What can kill you:
+- Red and green objects will kill you if you touch them.
+Other possible interactions:
+- No other interaction.
+Other objects:
+- Red objects move along one direction.
+- Green objects move along one direction.
+- Orange, gold and darkgreen objects do not move.
+
+Reasoning: .......................
+
+Message:
+Use arrows to move your blue square around. The cool trick is you can teleport between the green spots and orange squares - and touching orange makes them disappear! Watch out for the moving objects, they'll kill you. Staying at the top of the map will protect you from green so stay there as much as you can. Your mission is to clear all the gold blocks to win. The teleporters are super helpful for getting around safely!
+
+
+#### Task
+
+Now it's your turn, please write a message for the following game:
+
+##### Game 5
+

@@ -1,0 +1,262 @@
+
+#### Task Description
+
+You are analyzing messages written by video game players to help first-time game players. These games feature colored objects interacting in a 2D space, where players control a darkblue object. The messages describe controls, scoring systems, win/loss conditions, hazards, and core mechanics.
+Your task is to extract information about object interactions rules from the player's message. You must avoid assumptions beyond what is explicitly stated or logically implied by the message.
+
+
+#### Analysis Framework
+
+1. Context
+- Examine the list of object colors you know exist in the game (you may have not encountered all objects yet).
+- Consider the complete player message
+- Note that players may use approximate color names (e.g. "blue" for "lightblue" or "darkblue")
+- Reference color palette: lightred, red, pink, purple, lightblue, blue, darkblue, lightgreen, green, darkgreen, orange, yellow, gold, white, lightgray, darkgray, brown
+- The player's message might talk about objects you haven't encountered so far
+- All objects of a same color behave in the same way
+
+2. Interaction Rules Extraction Process
+For each pair of interacting objects being analyzed:
+a) First identify explicit information about interaction between the considered objects
+b) Then identify implicit information that can be logically deduced
+c) Analyze the obtained information and estimate your confidence:
+   - Information is directly stated
+   - Information is logically implied
+   - Information is contradicting
+   - There is no information about the interaction between these objects, or it is ambiguous
+
+3. Selection Criteria
+- Select ONLY from the provided list of possible answers
+- Default to "I don't know / something else" if the information is contradicting, ambiguous or absent
+- Pick the right answer if the information is directly stated or logically implied
+- If the right answer is not in the available options, answer "I don't know / something else"
+- Do not extrapolate beyond what is said or implied in the message. Pick the answer "I don't know / something else" if you're uncertain -- we want to make no mistake
+
+4. Tips
+- the avatar (you) are always the darkblue object
+- When a message mentions "reaching B objects" or "pushing A objects onto B objects" to win, interpret this as "B objects die when they collide with you/A objects", but you / A objects don't die.
+- A kills B doesn't necessarily mean that B kills A, consider each collision from both objects' perspectives separately and do not extrapolate beyond what is said in the message. For instance, a message saying "[color1] kill [color2]", means that [color2] objects die when they collide with [color1] objects but the reverse is not true!
+- Consider transformations (objects changing into different colors) as distinct from destruction/killing
+- Most objects cannot move and thus do not interact in any way. In that case "nothing happens to [color_1] objects when they collide with [color_2] objects"
+- Pay attention to the directionality of the killing interactions -- when A kills B, it doesn't mean that B kills A and often nothing happens to A ("nothing happens to A objects when they collide with B objects")
+- Pay attention to the directionality of the transforming interactions too:
+   - "touch A to turn it into B" means that "A objects get transformed into B objects when they collide with darkblue objects"
+   - "transform C into D by touching them" means that "C objects get transformed into D objects when they collide with you/darkblue objects"
+- Use the ... after "Reasoning:" to reason about the game before generating your answer.
+
+
+#### Examples
+
+##### Game 1
+
+Here is what you think about the objects you've encountered so far:
+- You control the position of the darkblue square with arrow keys.
+- You can shoot pink objects by pressing space bar.
+- Orange objects chase you.
+- Purple and blue objects do not move.
+- Darkgray objects are walls.
+
+Message from the player: 
+The goal of the game is to kill all orange and blue objects. Shoot orange to kill them and touch blue to turn them purple. Don't let the moving objects touch you or you'll die!
+
+Analysis:
+The message is pretty clear but does not say what is the object the avatar can shoot, or which color are the objects that will kill you. Looking at the object descriptions, we can see the avatar shoots pink. This means it's pink that can kill orange. The "moving objects" must be orange, since they're the only one moving. I can now list facts.
+
+Facts:
+- you can win by killing orange and blue objects
+- you shoot pink objects (objects description)
+- pink objects can kill orange objects
+- if you touch the blue objects they turn into purple objects
+- orange objects kill you if you touch them
+
+--
+
+Here are possible rules for what happens to orange objects when they collide with pink objects:
+1) nothing happens to orange objects when they collide with pink objects
+2) orange objects die when they collide with pink objects
+3) orange objects get transformed when they collide with pink objects
+4) orange objects steal resource from pink objects when both collide
+5) orange objects die if they don't have enough resources when they collide with pink objects
+6) I don't know / something else
+
+Reasoning: .......................
+
+Extracted rule for what happens to orange objects when they collide with pink objects (pick one from the list):
+2) orange objects die when they collide with pink objects
+
+Note: pink objects are what you shoot and the message says shooting orange kills them!
+
+--
+
+Here are possible rules for what happens to pink objects when they collide with orange objects:
+1) nothing happens to pink objects when they collide with orange objects
+2) pink objects die when they collide with orange objects
+3) pink objects get transformed when they collide with orange objects
+4) pink objects steal resource from orange objects when both collide
+5) pink objects die if they don't have enough resources when they collide with orange objects
+6) I don't know / something else
+
+Reasoning: .......................
+
+Extracted rule for what happens to pink objects when they collide with orange objects (pick one from the list):
+6) I don't know / something else
+
+Note: In this game pink kills orange (first question), but orange doesn't kill pink (second question).
+
+--
+
+Here are possible rules for what happens to darkblue objects when they collide with orange objects:
+1) nothing happens to darkblue objects when they collide with orange objects
+2) darkblue objects die when they collide with orange objects
+3) darkblue objects get transformed when they collide with orange objects
+4) darkblue objects steal resource from orange objects when both collide
+5) darkblue objects die if they don't have enough resources when they collide with orange objects
+6) I don't know / something else
+
+Reasoning: .......................
+
+Extracted rule for what happens to darkblue objects when they collide with orange objects (pick one from the list):
+2) darkblue objects die when they collide with orange objects
+
+Note: orange objects are the only moving object so they are the one the message says can kill you (darkblue)
+
+--
+
+Here are possible rules for what happens to blue objects when they collide with darkblue objects:
+1) nothing happens to blue objects when they collide with darkblue objects
+2) blue objects die when they collide with darkblue objects
+3) blue objects get transformed when they collide with darkblue objects
+4) blue objects steal resource from darkblue objects when both collide
+5) blue objects die if they don't have enough resources when they collide with darkblue objects
+6) I don't know / something else
+
+Reasoning: .......................
+
+Extracted rule for what happens to blue objects when they collide with darkblue objects (pick one from the list):
+3) blue objects get transformed when they collide with darkblue objects
+
+--
+
+Here are possible rules for what happens to pink objects when they collide with blue objects:
+1) nothing happens to pink objects when they collide with blue objects
+2) pink objects die when they collide with blue objects
+3) pink objects get transformed when they collide with blue objects
+4) pink objects steal resource from blue objects when both collide
+5) pink objects die if they don't have enough resources when they collide with blue objects
+6) I don't know / something else
+
+Reasoning: .......................
+
+Extracted rule for what happens to pink objects when they collide with blue objects (pick one from the list):
+6) I don't know / something else
+
+
+##### Game 2
+
+Here is what you think about the objects you've encountered so far:
+- You control the position of the darkblue square with arrow keys.
+- You can push blue objects.
+- Yellow objects chase the nearest lightgreen object.
+- Purple and lightgreen objects do not move.
+- Darkgray objects are walls.
+
+Message from the player:
+Push all blue objects onto the green objects to win, that will make them disappear. You must act fast! Yellow turn green into purple, reducing your chances to get rid of the blue objects.
+
+Analysis:
+The message refers to green but the object list only has a lightgreen object, so these are probably the same. It doesn't say what happens to lightgreen when blue touch them, maybe nothing? Blue on the other hand die in contact with lightgreen. The rest is pretty straightforward so I can now list facts.
+
+Facts:
+- you can win by killing all blue objects
+- you can push blue objects
+- lightgreen kill blue objects when they touch
+- yellow turn green objects into purple
+
+--
+
+Here are possible rules for what happens to yellow objects when they collide with lightgreen objects:
+1) nothing happens to yellow objects when they collide with lightgreen objects
+2) yellow objects die when they collide with lightgreen objects
+3) yellow objects get transformed when they collide with lightgreen objects
+4) yellow objects steal resource from lightgreen objects when both collide
+5) yellow objects die if they don't have enough resources when they collide with lightgreen objects
+6) I don't know / something else
+
+Reasoning: .......................
+
+Extracted rule for what happens to yellow objects when they collide with lightgreen objects (pick one from the list):
+6) I don't know / something else
+
+Note: the message doesn't say what happen to yellow objects when they touch lightgreen, probably nothing.
+
+--
+
+Here are possible rules for what happens to blue objects when they collide with lightgreen objects:
+1) nothing happens to blue objects when they collide with lightgreen objects
+2) blue objects die when they collide with lightgreen objects
+3) blue objects get transformed when they collide with lightgreen objects
+4) blue objects steal resource from lightgreen objects when both collide
+5) blue objects die if they don't have enough resources when they collide with lightgreen objects
+6) I don't know / something else
+
+Reasoning: .......................
+
+Extracted rule for what happens to blue objects when they collide with lightgreen objects (pick one from the list):
+2) blue objects die when they collide with lightgreen objects
+
+--
+
+Here are possible rules for what happens to blue objects when they collide with darkblue objects:
+1) nothing happens to blue objects when they collide with darkblue objects
+2) blue objects die when they collide with darkblue objects
+3) blue objects get transformed when they collide with darkblue objects
+4) blue objects steal resource from darkblue objects when both collide
+5) blue objects die if they don't have enough resources when they collide with darkblue objects
+6) I don't know / something else
+
+Reasoning: .......................
+
+Extracted rule for what happens to blue objects when they collide with darkblue objects (pick one from the list):
+6) I don't know / something else
+
+Note: darkblue can push blue, this is not an option here so 6) is the right answer
+
+--
+
+Here are possible rules for what happens to lightgreen objects when they collide with blue objects:
+1) nothing happens to lightgreen objects when they collide with blue objects
+2) lightgreen objects die when they collide with blue objects
+3) lightgreen objects get transformed when they collide with blue objects
+4) lightgreen objects steal resource from blue objects when both collide
+5) lightgreen objects die if they don't have enough resources when they collide with blue objects
+6) I don't know / something else
+
+Reasoning: .......................
+
+Extracted rule for what happens to lightgreen objects when they collide with blue objects (pick one from the list):
+6) I don't know / something else
+
+Note: lightgreen kill blue objects but the message doesn't say what happens to lightgreen
+
+--
+
+Here are possible rules for what happens to lightgreen objects when they collide with yellow objects:
+1) nothing happens to lightgreen objects when they collide with yellow objects
+2) lightgreen objects die when they collide with yellow objects
+3) lightgreen objects get transformed when they collide with yellow objects
+4) lightgreen objects steal resource from yellow objects when both collide
+5) lightgreen objects die if they don't have enough resources when they collide with yellow objects
+6) I don't know / something else
+
+Reasoning: .......................
+
+Extracted rule for what happens to lightgreen objects when they collide with yellow objects (pick one from the list):
+3) lightgreen objects get transformed when they collide with yellow objects
+
+
+#### Task
+
+Now it's your turn, please extract the rule for the interactions between the following objects in the following game.
+
+##### Game
+

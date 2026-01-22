@@ -1,0 +1,91 @@
+BasicGame square_size=25
+    SpriteSet
+        floor > Immovable img=colors/LIGHTGRAY
+        fullMolarInf > Immovable img=colors/YELLOW
+        fullMolarSup > Immovable img=colors/RED
+        deadMolarInf > Immovable img=colors/GREEN
+        deadMolarSup > Immovable img=colors/BLUE
+
+        avatar  > ShootAvatar stype=fluor img=colors/DARKBLUE frameRate=8
+        hotdog > Chaser speed=1 cooldown=8 stype=fullMolarInf img=colors/ORANGE
+        burger > Chaser speed=1 cooldown=8 stype=fullMolarSup img=colors/BROWN
+
+        hotdoghole > SpawnPoint img=colors/LIGHTGRAY  stype=hotdog  prob=0.15 cooldown=8 total=3 color=PURPLE
+        burgerhole > SpawnPoint img=colors/LIGHTBLUE stype=burger  prob=0.15 cooldown=8 total=3 color=PINK
+
+        fluor > Missile img=colors/LIGHTRED
+        wall > Immovable img=colors/GRAY
+
+
+
+    LevelMapping
+        . > floor
+        w > floor wall
+        h > floor hotdog
+        d > floor hotdoghole
+        b > floor burger
+        v > floor burgerhole
+        n > floor fullMolarSup
+        m > floor fullMolarInf
+        A > floor avatar
+
+    InteractionSet
+    avatar wall > stepBack
+    hotdog wall > stepBack
+    burger wall > stepBack
+
+    fluor hotdog > changeScore scoreChange=1
+    fluor hotdog > killSprite
+
+    hotdog fluor  > changeScore scoreChange=1
+    hotdog fluor   > killSprite
+
+    fluor burger > changeScore scoreChange=1
+    fluor burger > killSprite
+
+    burger fluor  > changeScore scoreChange=1
+    burger fluor   > killSprite
+
+    fluor wall   > killSprite
+
+    fullMolarInf hotdog > changeScore scoreChange=-3
+    hotdog fullMolarInf > killSprite
+    fullMolarInf hotdog > transformTo stype=deadMolarInf
+
+    fullMolarInf burger > changeScore scoreChange=-3
+    burger fullMolarInf > killSprite
+    fullMolarInf burger > transformTo stype=deadMolarInf
+
+    deadMolarInf avatar > changeScore scoreChange=1
+    deadMolarInf avatar > transformTo stype=fullMolarInf
+
+    fullMolarSup hotdog > changeScore scoreChange=-3
+    hotdog fullMolarSup > killSprite
+    fullMolarSup hotdog > transformTo stype=deadMolarSup
+
+    fullMolarSup burger > changeScore scoreChange=-3
+    burger fullMolarSup > killSprite
+    fullMolarSup burger > transformTo stype=deadMolarSup
+
+    deadMolarSup avatar > changeScore scoreChange=1
+    deadMolarSup avatar > transformTo stype=fullMolarSup
+
+
+
+        floor EOS > killSprite
+        fullMolarInf EOS > killSprite
+        fullMolarSup EOS > killSprite
+        deadMolarInf EOS > killSprite
+        deadMolarSup EOS > killSprite
+        avatar EOS > killSprite
+        hotdog EOS > killSprite
+        burger EOS > killSprite
+        hotdoghole EOS > killSprite
+        burgerhole EOS > killSprite
+        fluor EOS > killSprite
+        wall EOS > killSprite
+
+    TerminationSet
+    Timeout limit=600 win=False
+    MultiSpriteCounter stype1=fullMolarInf stype2=fullMolarSup limit=0 win=False
+    MultiSpriteCounter stype1=hotdoghole stype2=hotdog stype3=burger stype4=burgerhole limit=0 win=True

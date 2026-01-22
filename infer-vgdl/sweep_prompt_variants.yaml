@@ -1,0 +1,38 @@
+program: src.llm_eval.run
+method: grid
+metric:
+  name: steps_to_win
+  goal: minimize
+
+parameters:
+  model:
+    values:
+      - Qwen/Qwen3-VL-30B-A3B-Instruct
+      - Qwen/Qwen3-Coder-30B-A3B-Instruct
+      - mistralai/Devstral-Small-2-24B-Instruct-2512
+      - nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16
+  system-prompt:
+    values:
+      - prompts/baseline.txt
+      - prompts/variant_a_spatial.txt
+      - prompts/variant_b_interaction.txt
+      - prompts/variant_c_backward.txt
+      - prompts/variant_d_combined.txt
+      - prompts/variant_e_explicit_hint.txt
+      - prompts/variant_f_minimal.txt
+      - prompts/variant_g_freeform.txt
+      - prompts/variant_h_freeform_combined.txt
+      - prompts/variant_i_freeform_hint.txt
+      - prompts/variant_j_structured_notes.txt
+      - prompts/variant_k_todo_notes.txt
+      - prompts/variant_l_action_queue.txt
+      - prompts/variant_m_oracle.txt
+
+command:
+  - ${env}
+  - python
+  - -m
+  - src.llm_eval.run
+  - --game
+  - bait_vgfmri4
+  - ${args}

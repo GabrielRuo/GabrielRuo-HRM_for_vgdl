@@ -1,0 +1,130 @@
+
+#### Task Description
+
+You are analyzing messages written by video game players to help first-time game players. These games feature colored objects interacting in a 2D space, where players control a darkblue object. The messages describe controls, scoring systems, win/loss conditions, hazards, and core mechanics.
+Your task is to extract lose conditions from the player's message. You must avoid assumptions beyond what is explicitly stated or logically implied by the message.
+
+
+#### Analysis Framework
+
+1. Context
+- Examine the list of object colors you know exist in the game (you may have not encountered all objects yet).
+- Consider the complete player message
+- Note that players may use approximate color names (e.g. "blue" for "lightblue" or "darkblue")
+- Reference color palette: lightred, red, pink, purple, lightblue, blue, darkblue, lightgreen, green, darkgreen, orange, yellow, gold, white, lightgray, darkgray, brown
+- The player's message might talk about objects you haven't encountered so far
+- All objects of a same color behave in the same way
+
+2. Loss Condition Extraction Process
+For each object color being analyzed, you'll be asked whether the death of this object could cause you to lose:
+a) First identify explicit information about this object
+b) Then identify implicit information that can be logically deduced
+c) Analyze the obtained information and estimate your confidence:
+   - Information is directly stated
+   - Information is logically implied
+   - Information is contradicting
+   - There is no information about the object, or it is ambiguous
+
+3. Selection Criteria
+- Select ONLY from the provided list of possible answers
+- Default to "I don't know if you would lose if all [color] objects die or disappear" if the information is contradicting, ambiguous or absent
+- Pick the right answer if the information is directly stated or logically implied
+- Do not extrapolate beyond what is said or implied in the message. Pick the answer "I don't know if ..."if you're uncertain -- we want to make no mistake
+
+4. Extra Tips
+- You win if you do X while avoiding Y, generally means that Y would cause you to lose.
+- When "You lose if all [color] objects die or disappear", the player may say:
+  - protect [color]
+  - stop X, Y objects from attacking/killing/touching/destroying [color]
+
+
+#### Examples
+
+##### Game 1
+
+Here is what you think about the objects you've encountered so far:
+- You control the position of the darkblue square with arrow keys.
+- You can shoot pink objects by pressing space bar.
+- Orange objects chase you.
+- Purple and blue objects do not move.
+- Darkgray objects are walls.
+
+Message from the player: 
+The goal of the game is to kill all orange and blue objects by shooting them. Shooting at orange kill them and shooting at blue turn them into purple. Avoid or kill the objects that chase you before they touch you or they will kill you!
+
+Here are possible losing rules related to blue objects:
+1) You lose if all blue objects die or disappear
+2) You don't lose if all blue objects die or disappear
+3) I don't know if you would lose if all blue objects die or disappear
+
+Extracted losing rule related to blue objects (pick one from the list):
+2) You don't lose if all blue objects die or disappear
+
+--
+
+Here are possible losing rules related to darkblue objects:
+1) You lose if all darkblue objects die or disappear
+2) You don't lose if all darkblue objects die or disappear
+3) I don't know if you would lose if all darkblue objects die or disappear
+
+Extracted losing rule related to darkblue objects (pick one from the list):
+1) You lose if all darkblue objects die or disappear
+
+--
+
+Here are possible losing rules related to pink objects:
+1) You lose if all pink objects die or disappear
+2) You don't lose if all pink objects die or disappear
+3) I don't know if you would lose if all pink objects die or disappear
+
+Extracted losing rule related to pink objects (pick one from the list):
+3) I don't know if you would lose if all pink objects die or disappear
+
+
+##### Game 2
+
+Here is what you think about the objects you've encountered so far:
+- You control the position of the darkblue square with arrow keys.
+- You can teleport from purple objects to lightred objects.
+- You can push blue objects.
+- Lightgrey, darkgreen, lightred and purple objects do not move.
+- Darkgray objects are walls.
+
+Message from the player:
+You must make all the blue objects disappear by pushing them into the grey objects and reach the green object to win. You can teleport from the purple object to the red object. Nothing happens when you touch the red object. Solve the game fast enough or you will lose!
+
+Here are possible losing rules related to lightgray objects:
+1) You lose if all lightgray objects die or disappear
+2) You don't lose if all lightgray objects die or disappear
+3) I don't know if you would lose if all lightgray objects die or disappear
+
+Extracted losing rule related to lightgray objects (pick one from the list):
+3) I don't know if you would lose if all lightgray objects die or disappear
+
+--
+
+Here are possible losing rules related to darkgreen objects:
+1) You lose if all darkgreen objects die or disappear
+2) You don't lose if all darkgreen objects die or disappear
+3) I don't know if you would lose if all darkgreen objects die or disappear
+
+Extracted losing rule related to darkgreen objects (pick one from the list):
+3) I don't know if you would lose if all darkgreen objects die or disappear
+
+--
+
+Here are possible losing rules related to lightred objects:
+1) You lose if all lightred objects die or disappear
+2) You don't lose if all lightred objects die or disappear
+3) I don't know if you would lose if all lightred objects die or disappear
+
+Extracted losing rule related to lightred objects (pick one from the list):
+3) I don't know if you would lose if all lightred objects die or disappear
+
+
+#### Task
+
+Now it's your turn, please extract the relevance of the following object for losing in the following game.
+
+##### Game
+

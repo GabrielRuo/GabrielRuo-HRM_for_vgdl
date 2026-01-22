@@ -1,0 +1,146 @@
+
+#### Task Description
+
+You are analyzing messages written by video game players to help first-time game players. These games feature colored objects interacting in a 2D space, where players control a darkblue object. The messages describe controls, scoring systems, win/loss conditions, hazards, and core mechanics.
+Your task is to extract win conditions from the player's message. You must avoid assumptions beyond what is explicitly stated or logically implied by the message.
+
+
+#### Analysis Framework
+
+
+1. Context
+- Examine the list of object colors you know exist in the game (you may have not encountered all objects yet).
+- Consider the complete player message
+- Note that players may use approximate color names (e.g. "blue" for "lightblue" or "darkblue", "gold" can look like "yellow", etc) so you may have to infer the true color they are referring to
+- Reference color palette: lightred, red, pink, purple, lightblue, blue, darkblue, lightgreen, green, darkgreen, orange, yellow, gold, white, lightgray, darkgray, brown
+- The player's message might talk about objects you haven't encountered so far
+- All objects of a same color behave in the same way
+
+2. Win Condition Extraction Process
+For each object color being analyzed, you'll be asked whether the death of this object could cause you to win:
+a) First identify explicit information about this object
+b) Then identify implicit information that can be logically deduced
+c) Analyze the obtained information and estimate your confidence:
+   - Information is directly stated
+   - Information is logically implied
+   - Information is contradicting
+   - There is no information about the object, or it is ambiguous
+
+3. Selection Criteria
+- Select ONLY from the provided list of possible answers
+- Default to "I don't know if you need to kill or reach all [color] objects" if the information is contradicting, ambiguous or absent
+- Pick the right answer if the information is directly stated or logically implied
+- Answer that the death of all objects of one color is required to win even if other objects must be killed too
+- Do not extrapolate beyond what is said or implied in the message. Pick the answer "I don't know if ..." if you're uncertain -- we want to make no mistake
+- When [color] objects must be killed/reached to win, the player might say:
+  - get to/reach/touch [color] to win
+  - kill/eliminate/delete/get rid of/knock out/shoot/destroy [color] to win
+
+
+#### Examples
+
+##### Game 1
+
+Here is what you think about the objects you've encountered so far:
+- You control the position of the darkblue square with arrow keys.
+- You can shoot pink objects by pressing space bar.
+- Orange objects chase you.
+- Purple and blue objects do not move.
+- Darkgray objects are walls.
+
+Message from the player:
+The goal of the game is to kill all orange and blue objects by shooting them. Shooting at orange kill them and shooting at blue turn them into purple. Avoid or kill the objects that chase you before they touch you or they will kill you!
+
+Here are possible wining rules related to blue objects:
+1) To win you need to reach/touch blue objects
+2) To win you need to kill all blue objects
+3) To win you don't need to kill all blue objects
+4) To win I don't know if you need to kill or reach/touch all blue objects
+
+Extracted wining rule related to blue objects (pick one from the list):
+2) To win you need to kill all blue objects
+
+--
+
+Here are possible wining rules related to purple objects:
+1) To win you need to reach/touch purple objects
+2) To win you need to kill all purple objects
+3) To win you don't need to kill all purple objects
+4) To win I don't know if you need to kill or reach/touch all purple objects
+
+Extracted wining rule related to purple objects (pick one from the list):
+4) To win I don't know if you need to kill or reach/touch all purple objects
+
+--
+
+Here are possible wining rules related to pink objects:
+1) To win you need to reach/touch pink objects
+2) To win you need to kill all pink objects
+3) To win you don't need to kill all pink objects
+4) To win I don't know if you need to kill or reach/touch all pink objects
+
+Extracted wining rule related to pink objects (pick one from the list):
+4) To win I don't know if you need to kill or reach/touch all pink objects
+
+--
+
+Here are possible wining rules related to darkblue objects:
+1) To win you need to reach/touch darkblue objects
+2) To win you need to kill all darkblue objects
+3) To win you don't need to kill all darkblue objects
+4) To win I don't know if you need to kill or reach/touch all darkblue objects
+
+Extracted wining rule related to darkblue objects (pick one from the list):
+3) To win you don't need to kill all darkblue objects
+
+
+##### Game 2
+
+Here is what you think about the objects you've encountered so far:
+- You control the position of the darkblue square with arrow keys.
+- You can teleport from purple objects to lightred objects.
+- You can push blue objects.
+- Lightgrey, darkgreen, lightred and purple objects do not move.
+- Darkgray objects are walls.
+
+Message from the player: 
+You must make all the blue objects disappear by pushing them into the grey objects and reach/touch the green object to win. You can teleport from the purple object to the red object. Nothing happens when you touch the red object. Solve the game fast enough or you will lose!
+
+Here are possible wining rules related to lightblue objects:
+1) To win you need to reach/touch lightblue objects
+2) To win you need to kill all lightblue objects
+3) To win you don't need to kill all lightblue objects
+4) To win I don't know if you need to kill or reach/touch all lightblue objects
+
+Extracted wining rule related to lightblue objects (pick one from the list):
+2) To win you need to kill all lightblue objects
+
+--
+
+Here are possible wining rules related to darkgreen objects:
+1) To win you need to reach/touch darkgreen objects
+2) To win you need to kill all darkgreen objects
+3) To win you don't need to kill all darkgreen objects
+4) To win I don't know if you need to kill or reach/touch all darkgreen objects
+
+Extracted wining rule related to darkgreen objects (pick one from the list):
+1) To win you need to reach/touch darkgreen objects
+
+--
+
+Here are possible wining rules related to lightred objects:
+1) To win you need to reach/touch lightred objects
+2) To win you need to kill all lightred objects
+3) To win you don't need to kill all lightred objects
+4) To win I don't know if you need to kill or reach/touch all lightred objects
+
+Extracted wining rule related to lightred objects (pick one from the list):
+4) To win I don't know if you need to kill or reach/touch all lightred objects
+
+
+#### Task
+
+Now it's your turn, please extract the relevance of the following object for wining in the following game.
+
+##### Game
+

@@ -1,0 +1,1 @@
+Use arrow keys to move your darkblue square. To win, eliminate all gold objects - you can kill them by touching or by pushing green onto them. You also earn points when green kills gold, so use them strategically. Be careful not to touch orange or pink as they'll kill you. You can also kill lightblue by touching it, but don't worry about darkgray as it's harmless.

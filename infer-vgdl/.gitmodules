@@ -1,0 +1,6 @@
+[submodule "tomov23-neuron-reference"]
+	path = tomov23-neuron-reference
+	url = git@github.com:botcs/RC_RL.git
+[submodule "AWS_MISSION_CONTROL"]
+	path = AWS_MISSION_CONTROL
+	url = git@github.com:botcs/AWS_MISSION_CONTROL.git

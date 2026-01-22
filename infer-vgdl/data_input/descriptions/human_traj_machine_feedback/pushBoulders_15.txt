@@ -1,0 +1,1 @@
+Control the darkblue square with arrow keys. To win, eliminate all gold - you can touch them to kill directly or push green onto them to earn double points when green also kills gold. Be careful: orange and pink will kill you on contact, so avoid them. Green can be pushed to help you kill gold, lightblue, and orange, and you'll also earn points when green kills gold.

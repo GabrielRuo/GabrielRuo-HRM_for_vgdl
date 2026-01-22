@@ -1,0 +1,104 @@
+% if you need to pass options to natbib, use, e.g.:
+\PassOptionsToPackage{round}{natbib}
+% before loading neurips_2025
+% ready for submission
+% \usepackage{neurips_2025}
+\usepackage[preprint]{neurips_2025}
+% \usepackage[final]{neurips_2025}
+% \usepackage[nonatbib]{neurips_2025}
+
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{natbib}
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+\usepackage{float}
+\usepackage{wrapfig}
+\usepackage{subcaption}
+\newcommand{\ie}{i.e.\,}
+\newcommand{\eg}{e.g.\,}
+\definecolor{myred}{rgb}{0.8,0,0}
+\newcommand{\todo}[1]{}
+\renewcommand{\todo}[1]{{\color{myred} Todo: {#1}}}
+\definecolor{myblue}{rgb}{0.30,0.25,0.50}
+\hypersetup{
+    colorlinks,
+    linkcolor={myblue},
+    citecolor={myblue},
+    urlcolor={myblue},
+    pdfproducer={},
+}
+\usepackage[most]{tcolorbox}
+\newcommand{\fon}[1]{\fontfamily{#1}\selectfont}
+\AtBeginEnvironment{tcolorbox}{\small}
+\definecolor{darkred}{rgb}{0.6,0.0,0.0}
+\definecolor{darkgreen}{rgb}{0,0.50,0}
+\definecolor{lightblue}{rgb}{0.0,0.42,0.91}
+\definecolor{orange}{rgb}{0.99,0.48,0.13}
+\definecolor{grass}{rgb}{0.18,0.80,0.18}
+\definecolor{pink}{rgb}{0.97,0.15,0.45}
+\lstdefinestyle{mypyton}{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{darkgreen},
+    backgroundcolor=\color{white},
+    % numbers=left,
+    % numberstyle=\tiny,
+    % numbersep=8pt,
+    breaklines=true,
+    frame=single,
+    stringstyle=\color{darkred},
+    rulecolor=\color{gray}
+}
+\usepackage{algorithm}     % Required for the algorithm environment
+\usepackage[noend]{algpseudocode}   % This is the correct one instead of algorithmic
+\usepackage{amsmath}       % For mathematical notation
+\usepackage{bm}
+\usepackage{comment}
+\usepackage{enumitem}
+\usepackage{subcaption}  % For subfigure
+\usepackage{graphicx}    % For includegraphics
+\usepackage{stfloats}
+\usepackage[toc, page]{appendix} % Automatically handles Appendix TOC
+\lstdefinelanguage{none}{}
+\lstset{
+    breaklines=true,    % Enables line wrapping
+    breakatwhitespace=true, % Break at whitespace for cleaner wrapping
+    basicstyle=\ttfamily,  % Use a typewriter font
+}
+
+\newtcblisting{tcbverbatim}[1][]{ % Two optional arguments
+  blank,
+  borderline={1pt}{-2pt},
+  listing only,
+  breakable,
+  enhanced jigsaw,
+  colback=white,
+  left=10pt,
+  right=10pt,
+  top=5pt,
+  bottom=5pt,
+  toptitle=5pt,
+  title={#1},
+  fonttitle=\sffamily\bfseries,
+  coltitle=black,
+  colbacktitle=gray!10,
+  listing options={
+    language=none,
+    escapeinside={(*@}{@*)}, 
+    basicstyle=\ttfamily\small, % Corrected here
+    columns=fullflexible, % Changed to fullflexible for better alignment
+    breaklines=true,
+    breakatwhitespace=false,
+    breakautoindent=true,
+    breakindent=0pt,
+    showstringspaces=false,
+  }
+}

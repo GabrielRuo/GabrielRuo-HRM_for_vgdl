@@ -1,0 +1,1 @@
+Use arrow keys to control the darkblue square. To win, eliminate all gold by touching them or pushing green onto them - you'll earn points for each gold killed. Be careful, as touching orange and pink will kill you. You'll also get points when green objects kill gold, so try to position green to take out gold.

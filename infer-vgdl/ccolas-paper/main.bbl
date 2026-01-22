@@ -1,0 +1,315 @@
+\begin{thebibliography}{61}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ahn et~al.(2022)Ahn, Brohan, Brown, Chebotar, Cortes, David, Finn, Fu, Gopalakrishnan, Hausman, et~al.]{ahn2022can}
+Michael Ahn, Anthony Brohan, Noah Brown, Yevgen Chebotar, Omar Cortes, Byron David, Chelsea Finn, Chuyuan Fu, Keerthana Gopalakrishnan, Karol Hausman, et~al.
+\newblock Do as i can, not as i say: Grounding language in robotic affordances.
+\newblock \emph{arXiv preprint arXiv:2204.01691}, 2022.
+
+\bibitem[Allen et~al.(2024)Allen, Br{\"a}ndle, Botvinick, Fan, Gershman, Gopnik, Griffiths, Hartshorne, Hauser, Ho, et~al.]{allen2024using}
+Kelsey Allen, Franziska Br{\"a}ndle, Matthew Botvinick, Judith~E Fan, Samuel~J Gershman, Alison Gopnik, Thomas~L Griffiths, Joshua~K Hartshorne, Tobias~U Hauser, Mark~K Ho, et~al.
+\newblock Using games to understand the mind.
+\newblock \emph{Nature Human Behaviour}, pages 1--9, 2024.
+
+\bibitem[Baker et~al.(2011)Baker, Saxe, and Tenenbaum]{baker2011bayesian}
+Chris Baker, Rebecca Saxe, and Joshua Tenenbaum.
+\newblock Bayesian theory of mind: Modeling joint belief-desire attribution.
+\newblock In \emph{Proceedings of the annual meeting of the cognitive science society}, volume~33, 2011.
+
+\bibitem[Baker et~al.(2017)Baker, Jara-Ettinger, Saxe, and Tenenbaum]{baker2017rational}
+Chris~L Baker, Julian Jara-Ettinger, Rebecca Saxe, and Joshua~B Tenenbaum.
+\newblock Rational quantitative attribution of beliefs, desires and percepts in human mentalizing.
+\newblock \emph{Nature Human Behaviour}, 1\penalty0 (4):\penalty0 0064, 2017.
+
+\bibitem[Bonawitz et~al.(2011)Bonawitz, Shafto, Gweon, Goodman, Spelke, and Schulz]{bonawitz2011double}
+Elizabeth Bonawitz, Patrick Shafto, Hyowon Gweon, Noah~D Goodman, Elizabeth Spelke, and Laura Schulz.
+\newblock The double-edged sword of pedagogy: Instruction limits spontaneous exploration and discovery.
+\newblock \emph{Cognition}, 120\penalty0 (3):\penalty0 322--330, 2011.
+
+\bibitem[Boyd et~al.(2011)Boyd, Richerson, and Henrich]{boyd2011cultural}
+Robert Boyd, Peter~J Richerson, and Joseph Henrich.
+\newblock The cultural niche: Why social learning is essential for human adaptation.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 108\penalty0 (supplement\_2):\penalty0 10918--10925, 2011.
+
+\bibitem[Brinkmann et~al.(2023)Brinkmann, Baumann, Bonnefon, Derex, M{\"u}ller, Nussberger, Czaplicka, Acerbi, Griffiths, Henrich, et~al.]{brinkmann2023machine}
+Levin Brinkmann, Fabian Baumann, Jean-Fran{\c{c}}ois Bonnefon, Maxime Derex, Thomas~F M{\"u}ller, Anne-Marie Nussberger, Agnieszka Czaplicka, Alberto Acerbi, Thomas~L Griffiths, Joseph Henrich, et~al.
+\newblock Machine culture.
+\newblock \emph{Nature Human Behaviour}, 7\penalty0 (11):\penalty0 1855--1868, 2023.
+
+\bibitem[Brown et~al.(2020)Brown, Mann, Ryder, Subbiah, Kaplan, Dhariwal, Neelakantan, Shyam, Sastry, Askell, et~al.]{brown2020language}
+Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared~D Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, et~al.
+\newblock Language models are few-shot learners.
+\newblock \emph{Advances in neural information processing systems}, 33:\penalty0 1877--1901, 2020.
+
+\bibitem[Chen et~al.(2021)Chen, Gupta, and Marino]{chen_ask_2021}
+Valerie Chen, Abhinav Gupta, and Kenneth Marino.
+\newblock Ask {Your} {Humans}: {Using} {Human} {Instructions} to {Improve} {Generalization} in {Reinforcement} {Learning}.
+\newblock \emph{Proc. of ICLR}, 2021.
+
+\bibitem[Chopin(2002)]{chopin2002sequential}
+Nicolas Chopin.
+\newblock A sequential particle filter method for static models.
+\newblock \emph{Biometrika}, 89\penalty0 (3):\penalty0 539--552, 2002.
+
+\bibitem[Colas et~al.(2020)Colas, Karch, Lair, Dussoux, Moulin-Frier, Dominey, and Oudeyer]{colas2020language}
+C{\'e}dric Colas, Tristan Karch, Nicolas Lair, Jean-Michel Dussoux, Cl{\'e}ment Moulin-Frier, Peter Dominey, and Pierre-Yves Oudeyer.
+\newblock Language as a cognitive tool to imagine goals in curiosity driven exploration.
+\newblock \emph{Advances in Neural Information Processing Systems}, 33:\penalty0 3761--3774, 2020.
+
+\bibitem[Colas et~al.(2022)Colas, Karch, Moulin-Frier, and Oudeyer]{colas2022language}
+C{\'e}dric Colas, Tristan Karch, Cl{\'e}ment Moulin-Frier, and Pierre-Yves Oudeyer.
+\newblock Language and culture internalization for human-like autotelic ai.
+\newblock \emph{Nature Machine Intelligence}, 4\penalty0 (12):\penalty0 1068--1076, 2022.
+
+\bibitem[Collins et~al.(2024)Collins, Sucholutsky, Bhatt, Chandra, Wong, Lee, Zhang, Zhi-Xuan, Ho, Mansinghka, et~al.]{collins2024building}
+Katherine~M Collins, Ilia Sucholutsky, Umang Bhatt, Kartik Chandra, Lionel Wong, Mina Lee, Cedegao~E Zhang, Tan Zhi-Xuan, Mark Ho, Vikash Mansinghka, et~al.
+\newblock Building machines that learn and think with people.
+\newblock \emph{Nature Human Behaviour}, 8\penalty0 (10):\penalty0 1851--1863, 2024.
+
+\bibitem[Csibra and Gergely(2009)]{csibra2009natural}
+Gergely Csibra and Gy{\"o}rgy Gergely.
+\newblock Natural pedagogy.
+\newblock \emph{Trends in cognitive sciences}, 13\penalty0 (4):\penalty0 148--153, 2009.
+
+\bibitem[Cusumano-Towner et~al.(2019)Cusumano-Towner, Saad, Lew, and Mansinghka]{cusumano2019gen}
+Marco~F Cusumano-Towner, Feras~A Saad, Alexander~K Lew, and Vikash~K Mansinghka.
+\newblock Gen: a general-purpose probabilistic programming system with programmable inference.
+\newblock In \emph{Proceedings of the 40th acm sigplan conference on programming language design and implementation}, pages 221--236, 2019.
+
+\bibitem[Del~Moral et~al.(2006)Del~Moral, Doucet, and Jasra]{del2006sequential}
+Pierre Del~Moral, Arnaud Doucet, and Ajay Jasra.
+\newblock Sequential monte carlo samplers.
+\newblock \emph{Journal of the Royal Statistical Society Series B: Statistical Methodology}, 68\penalty0 (3):\penalty0 411--436, 2006.
+
+\bibitem[Ellis et~al.(2020)Ellis, Wong, Nye, Sable-Meyer, Cary, Morales, Hewitt, Solar-Lezama, and Tenenbaum]{ellis_dreamcoder_2020}
+Kevin Ellis, Catherine Wong, Maxwell Nye, Mathias Sable-Meyer, Luc Cary, Lucas Morales, Luke Hewitt, Armando Solar-Lezama, and Joshua~B. Tenenbaum.
+\newblock {DreamCoder}: {Growing} generalizable, interpretable knowledge with wake-sleep {Bayesian} program learning.
+\newblock \emph{arXiv:2006.08381 [cs]}, June 2020.
+\newblock URL \url{http://arxiv.org/abs/2006.08381}.
+\newblock arXiv: 2006.08381.
+
+\bibitem[Frank and Goodman(2012)]{frank2012predicting}
+Michael~C Frank and Noah~D Goodman.
+\newblock Predicting pragmatic reasoning in language games.
+\newblock \emph{Science}, 336\penalty0 (6084):\penalty0 998--998, 2012.
+
+\bibitem[Goodman and Frank(2016)]{goodman2016pragmatic}
+Noah~D Goodman and Michael~C Frank.
+\newblock Pragmatic language interpretation as probabilistic inference.
+\newblock \emph{Trends in cognitive sciences}, 20\penalty0 (11):\penalty0 818--829, 2016.
+
+\bibitem[Goyal et~al.(2019)Goyal, Niekum, and Mooney]{goyal2019using}
+Prasoon Goyal, Scott Niekum, and Raymond~J Mooney.
+\newblock Using natural language for reward shaping in reinforcement learning.
+\newblock \emph{arXiv preprint arXiv:1903.02020}, 2019.
+
+\bibitem[Griffiths et~al.(2010)Griffiths, Chater, Kemp, Perfors, and Tenenbaum]{griffiths2010probabilistic}
+Thomas~L Griffiths, Nick Chater, Charles Kemp, Amy Perfors, and Joshua~B Tenenbaum.
+\newblock Probabilistic models of cognition: Exploring representations and inductive biases.
+\newblock \emph{Trends in cognitive sciences}, 14\penalty0 (8):\penalty0 357--364, 2010.
+
+\bibitem[Harris et~al.(2018)Harris, Koenig, Corriveau, and Jaswal]{harris2018cognitive}
+Paul~L Harris, Melissa~A Koenig, Kathleen~H Corriveau, and Vikram~K Jaswal.
+\newblock Cognitive foundations of learning from testimony.
+\newblock \emph{Annual Review of Psychology}, 69\penalty0 (1):\penalty0 251--273, 2018.
+
+\bibitem[Henrich(2016)]{henrich2016secret}
+Joseph Henrich.
+\newblock \emph{The secret of our success: How culture is driving human evolution, domesticating our species, and making us smarter}.
+\newblock princeton University press, 2016.
+
+\bibitem[Hill et~al.(2020)Hill, Lampinen, Schneider, Clark, Botvinick, McClelland, and Santoro]{hill_emergent_2019}
+Felix Hill, Andrew~K. Lampinen, Rosalia Schneider, Stephen Clark, Matthew Botvinick, James~L. McClelland, and Adam Santoro.
+\newblock Emergent {Systematic} {Generalization} in a {Situated} {Agent}.
+\newblock \emph{Proc. of ICLR}, 2020.
+
+\bibitem[Hu et~al.(2019)Hu, Yarats, Gong, Tian, and Lewis]{hu_hierarchical_2019}
+Hengyuan Hu, Denis Yarats, Qucheng Gong, Yuandong Tian, and Mike Lewis.
+\newblock {Hierarchical Decision Making by Generating and Following Natural Language Instructions}.
+\newblock \emph{Proc. of NeurIPS}, 2019.
+
+\bibitem[Huang et~al.(2022)Huang, Abbeel, Pathak, and Mordatch]{huang2022language}
+Wenlong Huang, Pieter Abbeel, Deepak Pathak, and Igor Mordatch.
+\newblock Language models as zero-shot planners: Extracting actionable knowledge for embodied agents.
+\newblock \emph{Proc. of ICML}, 2022.
+
+\bibitem[Jara-Ettinger et~al.(2016)Jara-Ettinger, Gweon, Schulz, and Tenenbaum]{jara2016naive}
+Julian Jara-Ettinger, Hyowon Gweon, Laura~E Schulz, and Joshua~B Tenenbaum.
+\newblock The na{\"\i}ve utility calculus: Computational principles underlying commonsense psychology.
+\newblock \emph{Trends in cognitive sciences}, 20\penalty0 (8):\penalty0 589--604, 2016.
+
+\bibitem[Jiang et~al.(2019)Jiang, Gu, Murphy, and Finn]{jiang_language_2019}
+Yiding Jiang, Shixiang Gu, Kevin Murphy, and Chelsea Finn.
+\newblock Language as an abstraction for hierarchical deep reinforcement learning.
+\newblock \emph{Proc. of NeurIPS}, 2019.
+
+\bibitem[Kaelbling et~al.(1998)Kaelbling, Littman, and Cassandra]{kaelbling1998planning}
+Leslie~Pack Kaelbling, Michael~L Littman, and Anthony~R Cassandra.
+\newblock Planning and acting in partially observable stochastic domains.
+\newblock \emph{Artificial intelligence}, 101\penalty0 (1-2):\penalty0 99--134, 1998.
+
+\bibitem[Kendal et~al.(2018)Kendal, Boogert, Rendell, Laland, Webster, and Jones]{kendal2018social}
+Rachel~L Kendal, Neeltje~J Boogert, Luke Rendell, Kevin~N Laland, Mike Webster, and Patricia~L Jones.
+\newblock Social learning strategies: Bridge-building between fields.
+\newblock \emph{Trends in cognitive sciences}, 22\penalty0 (7):\penalty0 651--665, 2018.
+
+\bibitem[Lake et~al.(2017)Lake, Ullman, Tenenbaum, and Gershman]{lake2017building}
+Brenden~M Lake, Tomer~D Ullman, Joshua~B Tenenbaum, and Samuel~J Gershman.
+\newblock Building machines that learn and think like people.
+\newblock \emph{Behavioral and brain sciences}, 40:\penalty0 e253, 2017.
+
+\bibitem[Lew et~al.(2023)Lew, Zhi-Xuan, Grand, and Mansinghka]{lew2023sequential}
+Alexander~K Lew, Tan Zhi-Xuan, Gabriel Grand, and Vikash~K Mansinghka.
+\newblock Sequential monte carlo steering of large language models using probabilistic programs.
+\newblock \emph{arXiv preprint arXiv:2306.03081}, 2023.
+
+\bibitem[Luketina et~al.(2019)Luketina, Nardelli, Farquhar, Foerster, Andreas, Grefenstette, Whiteson, and Rockt{\"a}schel]{luketina2019survey}
+Jelena Luketina, Nantas Nardelli, Gregory Farquhar, Jakob Foerster, Jacob Andreas, Edward Grefenstette, Shimon Whiteson, and Tim Rockt{\"a}schel.
+\newblock A survey of reinforcement learning informed by natural language.
+\newblock \emph{arXiv preprint arXiv:1906.03926}, 2019.
+
+\bibitem[Metropolis et~al.(1953)Metropolis, Rosenbluth, Rosenbluth, Teller, and Teller]{metropolis1953equation}
+Nicholas Metropolis, Arianna~W Rosenbluth, Marshall~N Rosenbluth, Augusta~H Teller, and Edward Teller.
+\newblock Equation of state calculations by fast computing machines.
+\newblock \emph{The journal of chemical physics}, 21\penalty0 (6):\penalty0 1087--1092, 1953.
+
+\bibitem[Mnih et~al.(2015)Mnih, Kavukcuoglu, Silver, Rusu, Veness, Bellemare, Graves, Riedmiller, Fidjeland, Ostrovski, et~al.]{mnih2015human}
+Volodymyr Mnih, Koray Kavukcuoglu, David Silver, Andrei~A Rusu, Joel Veness, Marc~G Bellemare, Alex Graves, Martin Riedmiller, Andreas~K Fidjeland, Georg Ostrovski, et~al.
+\newblock Human-level control through deep reinforcement learning.
+\newblock \emph{nature}, 518\penalty0 (7540):\penalty0 529--533, 2015.
+
+\bibitem[Narasimhan et~al.(2018)Narasimhan, Barzilay, and Jaakkola]{narasimhan_grounding_2018}
+Karthik Narasimhan, Regina Barzilay, and Tommi Jaakkola.
+\newblock Grounding {Language} for {Transfer} in {Deep} {Reinforcement} {Learning}.
+\newblock \emph{Journal of Artificial Intelligence Research}, 63:\penalty0 849--874, 2018.
+
+\bibitem[Nottingham et~al.(2023)Nottingham, Ammanabrolu, Suhr, Choi, Hajishirzi, Singh, and Fox]{nottingham2023embodied}
+Kolby Nottingham, Prithviraj Ammanabrolu, Alane Suhr, Yejin Choi, Hannaneh Hajishirzi, Sameer Singh, and Roy Fox.
+\newblock Do embodied agents dream of pixelated sheep: Embodied decision making using language guided world modelling.
+\newblock In \emph{International Conference on Machine Learning}, pages 26311--26325. PMLR, 2023.
+
+\bibitem[Nye et~al.(2021)Nye, Andreassen, Gur-Ari, Michalewski, Austin, Bieber, Dohan, Lewkowycz, Bosma, Luan, et~al.]{nye2021show}
+Maxwell Nye, Anders~Johan Andreassen, Guy Gur-Ari, Henryk Michalewski, Jacob Austin, David Bieber, David Dohan, Aitor Lewkowycz, Maarten Bosma, David Luan, et~al.
+\newblock Show your work: Scratchpads for intermediate computation with language models.
+\newblock \emph{arXiv preprint arXiv:2112.00114}, 2021.
+
+\bibitem[Paglieri et~al.(2024)Paglieri, Cupia{\l}, Coward, Piterbarg, Wolczyk, Khan, Pignatelli, Kuci{\'n}ski, Pinto, Fergus, et~al.]{paglieri2024balrog}
+Davide Paglieri, Bart{\l}omiej Cupia{\l}, Samuel Coward, Ulyana Piterbarg, Maciej Wolczyk, Akbir Khan, Eduardo Pignatelli, {\L}ukasz Kuci{\'n}ski, Lerrel Pinto, Rob Fergus, et~al.
+\newblock Balrog: Benchmarking agentic llm and vlm reasoning on games.
+\newblock \emph{arXiv preprint arXiv:2411.13543}, 2024.
+
+\bibitem[Schaul(2013)]{schaul2013video}
+Tom Schaul.
+\newblock A video game description language for model-based or interactive learning.
+\newblock In \emph{2013 IEEE Conference on Computational Inteligence in Games (CIG)}, pages 1--8. IEEE, 2013.
+
+\bibitem[Schultner et~al.(2024)Schultner, Molleman, and Lindstr{\"o}m]{schultner2024feature}
+David Schultner, Lucas Molleman, and Bj{\"o}rn Lindstr{\"o}m.
+\newblock Feature-based reward learning shapes human social learning strategies.
+\newblock 2024.
+
+\bibitem[Shafto et~al.(2014)Shafto, Goodman, and Griffiths]{shafto2014rational}
+Patrick Shafto, Noah~D Goodman, and Thomas~L Griffiths.
+\newblock A rational account of pedagogical reasoning: Teaching by, and learning from, examples.
+\newblock \emph{Cognitive psychology}, 71:\penalty0 55--89, 2014.
+
+\bibitem[Sharma et~al.(2021)Sharma, Torralba, and Andreas]{sharma2021skill}
+Pratyusha Sharma, Antonio Torralba, and Jacob Andreas.
+\newblock {Skill Induction and Planning with Latent Language}.
+\newblock \emph{Proc. of ACL}, 2021.
+
+\bibitem[Shridhar et~al.(2021)Shridhar, Yuan, Cote, Bisk, Trischler, and Hausknecht]{shridhar_alfworld_2021}
+Mohit Shridhar, Xingdi Yuan, Marc-Alexandre Cote, Yonatan Bisk, Adam Trischler, and Matthew Hausknecht.
+\newblock {ALFWorld}: {Aligning} {Text} and {Embodied} {Environments} for {Interactive} {Learning}.
+\newblock \emph{Proc. of ICLR}, 2021.
+
+\bibitem[Sobel and Kushnir(2013)]{sobel2013knowledge}
+David~M Sobel and Tamar Kushnir.
+\newblock Knowledge matters: how children evaluate the reliability of testimony as a process of rational inference.
+\newblock \emph{Psychological Review}, 120\penalty0 (4):\penalty0 779, 2013.
+
+\bibitem[Sutton and Barto(2018)]{sutton2018reinforcement}
+Richard~S Sutton and Andrew~G Barto.
+\newblock \emph{Reinforcement learning: An introduction}.
+\newblock MIT press, 2018.
+
+\bibitem[Tang et~al.(2024)Tang, Key, and Ellis]{tang2024worldcoder}
+Hao Tang, Darren Key, and Kevin Ellis.
+\newblock Worldcoder, a model-based llm agent: Building world models by writing code and interacting with the environment.
+\newblock \emph{arXiv preprint arXiv:2402.12275}, 2024.
+
+\bibitem[Tessler et~al.(2021)Tessler, Madeano, Tsividis, Harper, Goodman, and Tenenbaum]{tessler2021learning}
+Michael~Henry Tessler, Jason Madeano, Pedro~A Tsividis, Brin Harper, Noah~D Goodman, and Joshua~B Tenenbaum.
+\newblock Learning to solve complex tasks by growing knowledge culturally across generations.
+\newblock \emph{arXiv preprint arXiv:2107.13377}, 2021.
+
+\bibitem[Tomasello(2009)]{tomasello2009cultural}
+Michael Tomasello.
+\newblock \emph{The cultural origins of human cognition}.
+\newblock Harvard university press, 2009.
+
+\bibitem[Tomov et~al.(2023)Tomov, Tsividis, Pouncy, Tenenbaum, and Gershman]{tomov2023neural}
+Momchil~S Tomov, Pedro~A Tsividis, Thomas Pouncy, Joshua~B Tenenbaum, and Samuel~J Gershman.
+\newblock The neural architecture of theory-based reinforcement learning.
+\newblock \emph{Neuron}, 111\penalty0 (8):\penalty0 1331--1344, 2023.
+
+\bibitem[Tsividis et~al.(2021)Tsividis, Loula, Burga, Foss, Campero, Pouncy, Gershman, and Tenenbaum]{tsividis2021human}
+Pedro~A Tsividis, Joao Loula, Jake Burga, Nathan Foss, Andres Campero, Thomas Pouncy, Samuel~J Gershman, and Joshua~B Tenenbaum.
+\newblock Human-level reinforcement learning through theory-based modeling, exploration, and planning.
+\newblock \emph{arXiv preprint arXiv:2107.12544}, 2021.
+
+\bibitem[Valmeekam et~al.(2023)Valmeekam, Marquez, and Kambhampati]{valmeekam2023can}
+Karthik Valmeekam, Matthew Marquez, and Subbarao Kambhampati.
+\newblock Can large language models really improve by self-critiquing their own plans?
+\newblock \emph{arXiv preprint arXiv:2310.08118}, 2023.
+
+\bibitem[Van~Hasselt et~al.(2016)Van~Hasselt, Guez, and Silver]{van2016deep}
+Hado Van~Hasselt, Arthur Guez, and David Silver.
+\newblock Deep reinforcement learning with double q-learning.
+\newblock In \emph{Proceedings of the AAAI conference on artificial intelligence}, volume~30, 2016.
+
+\bibitem[V{\'e}lez and Gweon(2021)]{velez2021learning}
+Natalia V{\'e}lez and Hyowon Gweon.
+\newblock Learning from other minds: An optimistic critique of reinforcement learning models of social learning.
+\newblock \emph{Current opinion in behavioral sciences}, 38:\penalty0 110--115, 2021.
+
+\bibitem[Wong et~al.(2021)Wong, Ellis, Tenenbaum, and Andreas]{wong_leveraging_2021}
+Catherine Wong, Kevin Ellis, Joshua~B. Tenenbaum, and Jacob Andreas.
+\newblock Leveraging {Language} to {Learn} {Program} {Abstractions} and {Search} {Heuristics}.
+\newblock \emph{Proc. of ICML}, 2021.
+
+\bibitem[Yao et~al.(2022)Yao, Zhao, Yu, Du, Shafran, Narasimhan, and Cao]{yao2022react}
+Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, and Yuan Cao.
+\newblock React: Synergizing reasoning and acting in language models.
+\newblock \emph{arXiv preprint arXiv:2210.03629}, 2022.
+
+\bibitem[Ying et~al.(2023)Ying, Zhi-Xuan, Mansinghka, and Tenenbaum]{ying2023inferring}
+Lance Ying, Tan Zhi-Xuan, Vikash Mansinghka, and Joshua~B Tenenbaum.
+\newblock Inferring the goals of communicating agents from actions and instructions.
+\newblock In \emph{Proceedings of the AAAI Symposium Series}, volume~2, pages 26--33, 2023.
+
+\bibitem[Ying et~al.(2024)Ying, Zhi-Xuan, Wong, Mansinghka, and Tenenbaum]{ying2024understanding}
+Lance Ying, Tan Zhi-Xuan, Lionel Wong, Vikash Mansinghka, and Joshua~B Tenenbaum.
+\newblock Understanding epistemic language with a bayesian theory of mind.
+\newblock \emph{arXiv preprint arXiv:2408.12022}, 2024.
+
+\bibitem[Zhi-Xuan et~al.(2023)Zhi-Xuan, Lunis, Fernandez~Echeverri, Mansinghka, and Tenenbaum]{zhi2023language}
+Tan Zhi-Xuan, Paul~Stefan Lunis, Nathalie Fernandez~Echeverri, Vikash Mansinghka, and Josh Tenenbaum.
+\newblock Language models as informative goal priors in a bayesian theory of mind.
+\newblock In \emph{Proceedings of the Annual Meeting of the Cognitive Science Society}, volume~45, 2023.
+
+\bibitem[Zhi-Xuan et~al.(2024)Zhi-Xuan, Ying, Mansinghka, and Tenenbaum]{zhi2024pragmatic}
+Tan Zhi-Xuan, Lance Ying, Vikash Mansinghka, and Joshua~B Tenenbaum.
+\newblock Pragmatic instruction following and goal assistance via cooperative language-guided inverse planning.
+\newblock \emph{arXiv preprint arXiv:2402.17930}, 2024.
+
+\bibitem[Zhong et~al.(2020)Zhong, Rockt{\"a}schel, and Grefenstette]{zhong2020rtfm}
+Victor Zhong, Tim Rockt{\"a}schel, and Edward Grefenstette.
+\newblock Rtfm: Generalising to new environment dynamics via reading.
+\newblock In \emph{ICLR}, pages 1--17. ICLR, 2020.
+
+\end{thebibliography}
